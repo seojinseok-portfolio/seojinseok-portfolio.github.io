@@ -1,0 +1,10 @@
+<svg width="30" height="39" viewBox="0 0 30 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M30 15.3156C30 23.2534 22.2294 30.5997 16.1681 37.6221C15.5546 38.3329 14.4454 38.3329 13.8319 37.6221C7.77056 30.5997 0 23.2534 0 15.3156C0 6.85701 6.71573 0 15 0C23.2843 0 30 6.85701 30 15.3156Z" fill="url(#paint0_radial_1774_19737)"/>
+<circle cx="15" cy="15" r="10" fill="white"/>
+<defs>
+<radialGradient id="paint0_radial_1774_19737" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(11.0294 12.0714) rotate(69.3529) scale(28.7769 22.432)">
+<stop stop-color="#F05081"/>
+<stop offset="1" stop-color="#E13065"/>
+</radialGradient>
+</defs>
+</svg>

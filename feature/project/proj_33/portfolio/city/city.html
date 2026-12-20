@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="format-detection" content="telephone=no">
+
+	<title>[BNK]동백전-통합시민플랫폼</title>
+
+	<!-- Publishing CSS -->
+	<link rel="stylesheet" href="../../mobile_app/res/css/uiux/ui_plugin.css">
+	<link rel="stylesheet" href="../../mobile_app/res/css/uiux/ui_style.css">
+
+	<!-- Publishing JS -->
+	<script src="../../mobile_app/res/js/uiux/jquery-3.6.0.min.js"></script>
+	<script src="../../mobile_app/res/js/uiux/jquery-ui-1.13.2.min.js"></script>
+	<script src="../../mobile_app/res/js/uiux/ui_plugin.js"></script>
+	<script src="../../mobile_app/res/js/uiux/ui_common.js"></script>
+<link rel="stylesheet" href="city.css"></head>
+<body>
+
+
+<!-- layout -->
+<div class="layout">
+	<!-- header -->
+	<div class="header">
+		<div class="header-wrap">
+			<div class="left-area">
+				<button type="button" class="se-btn btn-back" title="뒤로가기"></button>
+				<div class="current-loaction-wrap">
+					<div class="titl-loca-wrap">
+						<div class="titl-loca">현위치</div>
+						<div class="titl-loca">범천동</div>
+					</div>
+					<button type="button" class="se-btn btn-my15city" title="My15분도시" onclick="stMy15City.open('#tempPop100');"></button>
+				</div>
+			</div>
+
+			<div class="right-area">
+				<button type="button" class="se-btn btn-alarm new" title="알림함"></button><!-- 신규알림 있을 시 addClass new -->
+				<button type="button" class="se-btn btn-idcard" title="빠른시민증"></button>
+				<button type="button" class="se-btn btn-totalmenu" title="전체메뉴"></button>
+			</div>
+		</div>
+	</div>
+	<!-- //header -->
+
+	<!-- container -->
+	<div class="container">
+		<div class="container-inner">
+			<!-- 여기부터 컨텐츠 -->
+
+
+
+			<div class="contents-area" data-layout-type="map">
+				<div class="contents">
+
+					<div class="map-area">
+						<!-- 필터검색 활성화 = 필터검색 완료 후 > .btn-filter에 .active 추가 -->
+						<button type="button" class="se-btn btn-filter active" title="필터 검색" onclick="stModal.bottom.open('#tempPop00')"><span class="hidden-txt">필터검색결과</span><b class="el-result">9</b></button>
+						<!-- 필터검색 결과 활성화 = 필터검색 완료 후 > .filter-result-wrap에 .active 추가 -->
+						<div class="filter-result-wrap active">
+							<div class="hidden-txt">필터 검색 결과</div>
+							<div class="el-filter-tag">
+								<span class="tag-titl">스포츠·운동·레저</span>
+								<button type="button" class="se-btn btn-delete-tag" title="필터태그 삭제"></button>
+							</div>
+							<div class="el-filter-tag">
+								<span class="tag-titl">공연/전시</span>
+								<button type="button" class="se-btn btn-delete-tag" title="필터태그 삭제"></button>
+							</div>
+							<div class="el-filter-tag">
+								<span class="tag-titl">커뮤니티</span>
+								<button type="button" class="se-btn btn-delete-tag" title="필터태그 삭제"></button>
+							</div>
+							<div class="el-filter-tag">
+								<span class="tag-titl">아동·청소년</span>
+								<button type="button" class="se-btn btn-delete-tag" title="필터태그 삭제"></button>
+							</div>
+							<div class="el-filter-tag">
+								<span class="tag-titl">청년</span>
+								<button type="button" class="se-btn btn-delete-tag" title="필터태그 삭제"></button>
+							</div>
+							<div class="el-filter-tag">
+								<span class="tag-titl">영유아</span>
+								<button type="button" class="se-btn btn-delete-tag" title="필터태그 삭제"></button>
+							</div>
+						</div>
+
+
+						<!-- 도시검색(검색키워드입력 레이어팝업 활성화) -->
+						<button type="button" class="se-btn btn-map-search" title="도시검색" onclick="stCitySearchPop.open('#tempPop10');"></button>
+
+
+						<!-- 지도영역 -->
+						<div class="map-wrap">
+							<div id="map" style="width:100%; height:100%;"></div>
+
+
+							<!-- 현위치 -->
+							<div style="position: absolute; left: 130px; top: 480px;">
+								<div class="now-poi"><div class="el-ball"></div><div class="el-range"></div></div>
+							</div>
+							
+
+							<!-- 행정동. 클러스트링 -->
+							<!-- 클러스트링 A.소 -->
+							<div class="clustering" style="width: 46px; height: 46px; left: 72px; top: 305px;"><button type="button" class="more-count">4</button></div>
+							<div class="clustering" style="width: 46px; height: 46px; left: 281px; top: 351px;"><button type="button" class="more-count">2</button></div>
+							<div class="clustering" style="width: 46px; height: 46px; left: 104px; top: 457px;"><button type="button" class="more-count">2</button></div>
+
+							<!-- 클러스트링 B.중 -->
+							<div class="clustering" style="width: 64px; height: 64px; left: 181px; top: 293px;"><button type="button" class="more-count">17</button></div>
+
+							<!-- 클러스트링 C.대 -->
+							<div class="clustering" style="width: 88px; height: 88px; left: 196px; top: 416px;"><button type="button" class="more-count">30</button></div>
+
+
+							<!-- POI. 시설POI -->
+							<div id="temp100" class="marker01" style="top: 200px; left: 0;" onclick="">12</div>
+							<div id="temp200" class="marker01 active" style="top: 200px; left: 30px;">12</div>
+
+							<!-- POI. 시설+이벤트POI -->
+							<div id="temp300" class="marker02" style="top: 200px; left: 100px;">3</div>
+							<div id="temp400" class="marker02 active" style="top: 200px; left: 130px;">3</div>
+
+							<script>
+								$(document).on('click', '#temp100, #temp200, #temp300, #temp400', function(){
+									stLayer.panning.open('#tempPop30', function(){
+										//ui callback
+										sliderEventDetail.init(); //이벤트상세이미지슬라이드 호출
+										stDatepicker_inline.init();//인라인달력 호출
+									});
+								})
+							</script>
+
+						</div>
+
+
+						<!--  목록보기(이벤트/시설 레이어팝업 활성화) -->
+						<button type="button" class="se-btn btn-map-list" aria-expanded="true" onclick="stLayer.panning.open('#tempPop20')">목록보기</button>
+
+
+
+						<!-- 교통수단 -->
+						<!-- 2024-02-26 수정 : 도보아이콘삭제 -->
+						<!-- <div class="transport-wrap">
+							<div class="city-transport ty-walk">도보</div>
+						</div> -->
+
+						<!-- 권역시간범위 -->
+						<div class="map-range-wrap">
+							<span class="range-time"></span>분
+						</div>
+
+
+						<!-- 가맹점찾기 -->
+						<button type="button" class="se-btn btn-find-store" title="가맹점찾기"><span class="find-store-txt"></span></button>
+
+						<!-- 현재위치 -->
+						<button type="button" class="se-btn btn-now-location" title="현재위치로 이동"></button>
+
+
+						<!-- 룰러영역 -->
+						<div class="ms-ruler-area">
+							<div class="ms-slider">
+								<div id="slider"></div>
+							</div>
+							<div class="ms-ruler"></div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+
+
+			<!-- //여기부터 컨텐츠 -->
+		</div>
+	</div>
+	<!-- //container -->
+
+</div>
+<!-- //layout -->
+
+
+<!-- My15분도시 레이어팝업 -->
+<div id="tempPop100" class="sl-layer layer-my15city"><!-- ID는 개발에서 필요한 ID로 변경  -->
+	<div class="layer-layer">
+		<div class="my15list-wrap">
+			<div class="sp-btn-wrap">
+				<div class="el-my15list">
+					<button type="button" class="se-btn btn-go-loca" title="현재위치 이동" data-wai-focus="start"><b>현위치</b></button>
+				</div>
+				<div class="el-my15list">
+					<button type="button" class="se-btn btn-go-loca" title="지역 이동">당감·개금</button>
+					<button type="button" class="se-btn btn-modi-name" title="My15분도시 별칭 변경"></button>
+					<button type="button" class="se-btn btn-delete-list" title="My15분도시 삭제"></button>
+				</div>
+				<div class="el-my15list">
+					<button type="button" class="se-btn btn-set-my15" title="지역 이동">My 15분 도시 설정</button>
+				</div>
+			</div>
+			<div class="sp-btn-wrap">
+				<div class="el-my15list">
+					<button type="button" class="se-btn btn-go-loca" title="">부산진구 어린이 청소년 도서관</button>
+					<button type="button" class="se-btn btn-delete-list" title="목록 삭제"></button>
+				</div>
+				<div class="el-my15list">
+					<button type="button" class="se-btn btn-go-loca" title="">서면센트럴스퀘어</button>
+					<button type="button" class="se-btn btn-delete-list" title="목록 삭제"></button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- //My15분도시 레이어팝업 -->
+
+
+<!-- 필터검색 바텀팝업 -->
+<div id="tempPop00" class="sl-modal modal-bottom" data-modalname="city-filter"><!-- id : 퍼블확인용 임시ID, 개발에서필요한ID사용 -->
+	<div class="modal-layer ty-full"><!-- 우선순위 지정 : style="z-index: 2000이상 숫자입력" -->
+		<div class="modal-header">
+			<h4 class="modal-title" data-wai-focus="start">필터</h4><!-- data-wai-focus="start" : (접근성)팝업진입시 최초 포커스될 요소 -->
+		</div>
+		<div class="modal-container">
+			<div class="modal-inner ty-full">
+
+				<div class="part-event-search">
+					<div class="section sect-first">
+						<div class="search-check">
+							<div class="se-checkbox ty-round">
+								<input type="checkbox" id="chk0-1">
+								<label for="chk0-1">시설</label>
+							</div>
+							<div class="se-checkbox ty-round">
+								<input type="checkbox" id="chk0-2">
+								<label for="chk0-2">이벤트</label>
+							</div>
+						</div>
+					</div>
+
+					<div class="section search-area">
+						<div class="search-wrap">
+							<h3 class="cont-titl-sub">대상</h3>
+							<div class="search-check">
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk10-1">
+									<label for="chk10-1">대상 제한없음</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk10-2">
+									<label for="chk10-2">영유아</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk10-3">
+									<label for="chk10-3">아동·청소년</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk10-4">
+									<label for="chk10-4">청년</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk10-5">
+									<label for="chk10-5">성인</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk10-6">
+									<label for="chk10-6">노년</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk10-7">
+									<label for="chk10-7">직장인</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk10-8">
+									<label for="chk10-8">주부</label>
+								</div>
+							</div>
+						</div>
+						<div class="search-wrap">
+							<h3 class="cont-titl-sub">카테고리</h3>
+							<div class="search-check">
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk2-1">
+									<label for="chk2-1">음악</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk2-2">
+									<label for="chk2-2">스포츠·운동·레저</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk2-3">
+									<label for="chk2-3">공연·전시</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk2-4">
+									<label for="chk2-4">취미</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk2-5">
+									<label for="chk2-5">자기계발</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk2-6">
+									<label for="chk2-6">커뮤니티</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk2-7">
+									<label for="chk2-7">시설대여</label>
+								</div>
+							</div>
+						</div>
+						<div class="search-wrap">
+							<h3 class="cont-titl-sub">참가비</h3>
+							<div class="search-check">
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk3-1">
+									<label for="chk3-1">유료</label>
+								</div>
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk3-2">
+									<label for="chk3-2">무료</label>
+								</div>
+							</div>
+						</div>
+						<div class="search-wrap">
+							<h3 class="cont-titl-sub">기타</h3>
+							<div class="search-check">
+								<div class="se-checkbox ty-round">
+									<input type="checkbox" id="chk4-1">
+									<label for="chk4-1">마감이벤트 제외</label>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+
+			</div>
+		</div>
+		<div class="modal-footer">
+			<div class="btn-wrap ty-split">
+				<button type="button" class="se-btn btn-main ty-refresh" title="선택초기화"></button><!-- onclick="stModal.bottom.close($(this))" : 모달닫기 -->
+				<button type="button" class="se-btn btn-main ty-primary">적용</button>
+			</div>
+		</div>
+		<div class="modal-control">
+			<button type="button" class="se-btn btn-modal-close" title="팝업닫기" onclick="stModal.bottom.close($(this))"></button><!-- onclick="stModal.bottom.close($(this))" : 모달닫기 -->
+		</div>
+	</div>
+</div>
+<!-- //필터검색 바텀팝업 -->
+
+
+<!-- 검색키워드입력 레이어팝업 -->
+<div id="tempPop10" class="sl-layer layer-city-search" data-layername="keyword-search">
+	<div class="layer-layer">
+		<div class="layer-header">
+			<div class="se-textfield has-value">
+				<input type="text" placeholder="검색어 입력" title="검색어 입력" data-wai-focus="start">
+				<span class="textfield-border"></span>
+				<div class="back">
+					<button type="button" class="se-btn textfield-clear" title="문구삭제"></button>
+
+					<button type="button" class="se-btn btn-search" title="검색" onclick="stCitySearchPop.closeContainer('#tempPop10'); stLayer.panning.open('#tempPop20');"></button>
+					<!--
+						최근검색어영역 제어 fn
+						숨김 : stCitySearchPop.closeContainer('#tempPop10')
+						노출 : stCitySearchPop.openContainer('#tempPop10')
+					-->
+				</div>
+			</div>
+		</div>
+		<div class="layer-container">
+			<div class="layer-inner">
+
+				<div class="search-titl-wrap">
+					<p class="cont-titl">최근 검색어</p>
+				</div>
+				<div class="search-word-wrap">
+					<div class="search-wrod-list">
+						<ul>
+							<li>
+								<button type="button" class="se-btn">어린이 도서관</button>
+								<button type="button" class="se-btn btn-delete" title="어린이도서관 삭제"></button>
+							</li>
+							<li>
+								<button type="button" class="se-btn">행정센터</button>
+								<button type="button" class="se-btn btn-delete" title="행정센터 삭제"></button>
+							</li>
+							<li>
+								<button type="button" class="se-btn">의료버스</button>
+								<button type="button" class="se-btn btn-delete" title="의료버스 삭제"></button>
+							</li>
+							<li>
+								<button type="button" class="se-btn">HAHA센터</button>
+								<button type="button" class="se-btn btn-delete" title="HAHA센터 삭제"></button>
+							</li>
+							<li>
+								<button type="button" class="se-btn">쌈지공원</button>
+								<button type="button" class="se-btn btn-delete" title="쌈지공원 삭제"></button>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<div class="layer-control">
+			<button type="button" class="se-btn btn-modal-close" title="팝업닫기" onclick="stCitySearchPop.close($(this))"></button><!-- onclick="stModal.full.close($(this))" : 모달닫기 -->
+		</div>
+	</div>
+</div>
+<!-- //검색키워드입력 레이어팝업 -->
+
+
+<!-- 목록 레이어팝업(이벤트/시설) -->
+<div id="tempPop20" class="sl-layer layer-panning" data-layername="city-list"><!-- id : 퍼블확인용 임시ID, 개발에서필요한ID사용 -->
+	<div class="layer-layer">
+		<div class="layer-header">
+			<div class="layer-header-tab-area">
+				<div class="se-tab tab-line01" data-tab-id="maplist-tab01">
+					<ul role="tablist">
+						<li class="el-tablist active" role="none">
+							<a href="#none" class="se-btn" role="tab" aria-selected="true" data-wai-focus="start">이벤트 <span class="el-result">70</span></a><!-- 2024-02-02 수정 : 탭버튼 태그변경(button -> a) -->
+						</li>
+						<li class="el-tablist" role="none">
+							<a href="#none" class="se-btn" role="tab" aria-selected="true">시설 <span class="el-result">70</span></a><!-- 2024-02-02 수정 : 탭버튼 태그변경(button -> a) -->
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="layer-container">
+			<div class="layer-inner ty-full">
+
+
+				<div class="se-tab-conts" data-tab-target="maplist-tab01">
+					<div class="el-tabcont active">
+
+						<div class="eventlist-wrap">
+							<ul class="list-event">
+								<li>
+									<a href="#">
+										<div class="el-eventlist">
+											<div class="el-titl-area">
+												<div class="ly-left">
+													<div class="el-status-wrap">
+														<div class="status-tag end">접수마감</div>
+														<div class="status-tag">신청 <span>20</span>/선착 <span>50</span></div>
+													</div>
+													<div class="cont-titl">
+														겨울새야 어딨니?
+													</div>
+												</div>
+												<div class="ly-right">
+													<div class="event-img">
+														<img src="../../mobile_app/res/img/uiux/temp/img.png" alt="">
+													</div>
+												</div>
+											</div>
+											<div class="el-info-area">
+												<!-- 2024-01-29 수정 : table -> list 마크업변경 -->
+												<div class="sp-list ty-list">
+													<dl>
+														<dt>신청기간</dt>
+														<dd>2024.01.02 ~ 2024.03.29</dd>
+													</dl>
+													<dl>
+														<dt>운영기간</dt>
+														<dd>2024.01.02 ~ 2024.03.29</dd>
+													</dl>
+													<dl>
+														<dt>주소</dt>
+														<dd>부산 부산진구 가야대로 454번길 9</dd>
+													</dl>
+													<dl>
+														<dt>대상</dt>
+														<dd>제한없음</dd>
+													</dl>
+													<dl>
+														<dt>이용료</dt>
+														<dd>무료</dd>
+													</dl>
+												</div>
+												<!-- //2024-01-29 수정 : table -> list 마크업변경 -->
+											</div>
+											<div class="fake-etc-area"></div>
+										</div>
+									</a>
+									<div class="el-etc-wrap">
+										<div class="ly-right">
+											<a href="#none" class="se-btn btn-normal btn-reserve ty-fit" title="겨울새야 어딨니?"><span class="se-ico ico-reserve-gray"></span>예약</a>
+										</div>
+									</div>
+								</li>
+								<li>
+									<a href="#">
+										<div class="el-eventlist">
+											<div class="el-titl-area">
+												<div class="ly-left">
+													<div class="el-status-wrap">
+														<div class="status-tag ing">접수중</div>
+														<div class="status-tag">신청 <span>20</span>/선착 <span>50</span></div>
+														<span class="se-ico ico-reserve">온라인예약</span>
+													</div>
+													<div class="cont-titl">
+														겨울새야 반가워
+													</div>
+												</div>
+												<div class="ly-right">
+													<!-- 이미지없는경우 -->
+													<!-- <div class="event-img">
+														<img src="../../mobile_app/res/img/uiux/temp/img.png" alt="">
+													</div> -->
+												</div>
+											</div>
+											<div class="el-info-area">
+												<!-- 2024-01-29 수정 : table -> list 마크업변경 -->
+												<div class="sp-list ty-list">
+													<dl>
+														<dt>신청기간</dt>
+														<dd>2024.01.02 ~ 2024.03.29</dd>
+													</dl>
+													<dl>
+														<dt>운영기간</dt>
+														<dd>2024.01.02 ~ 2024.03.29</dd>
+													</dl>
+													<dl>
+														<dt>주소</dt>
+														<dd>부산 부산진구 가야대로 454번길 9</dd>
+													</dl>
+													<dl>
+														<dt>대상</dt>
+														<dd>제한없음</dd>
+													</dl>
+													<dl>
+														<dt>이용료</dt>
+														<dd>무료</dd>
+													</dl>
+												</div>
+												<!-- //2024-01-29 수정 : table -> list 마크업변경 -->
+											</div>
+											<div class="fake-etc-area"></div>
+										</div>
+									</a>
+									<div class="el-etc-wrap">
+										<div class="ly-right">
+											<a href="#none" class="se-btn btn-normal btn-reserve ty-fit" title="겨울새야 반가워"><span class="se-ico ico-reserve-gray"></span>예약</a>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+
+					</div>
+					<div class="el-tabcont">
+
+						<div class="eventlist-wrap">
+							<ul class="list-institution">
+								<li>
+									<a href="#">
+										<div class="el-eventlist">
+											<div class="el-titl-area">
+												<div class="ly-left">
+													<div class="cont-titl">
+														부산진구 어린이 청소년 도서관
+													</div>
+													<div class="el-address">
+														<i class="se-ico ico-pin"></i><span class="addr-txt">부산 남구 유엔평화로 76번길 1</span>
+													</div>
+												</div>
+												<div class="ly-right">
+													<div class="event-img">
+														<img src="../../mobile_app/res/img/uiux/temp/img1.png" alt="">
+													</div>
+												</div>
+											</div>
+											<div class="el-info-area">
+												<!-- 2024-01-29 수정 : table -> list 마크업변경 -->
+												<div class="sp-list ty-list">
+													<dl>
+														<dt>위치정보</dt>
+														<dd>부산진구도서관 1층</dd>
+													</dl>
+													<dl>
+														<dt>운영시간</dt>
+														<dd>10:00 ~ 21:00</dd>
+													</dl>
+													<dl>
+														<dt>휴무일</dt>
+														<dd>매주 토,일요일</dd>
+													</dl>
+												</div>
+												<!-- //2024-01-29 수정 : table -> list 마크업변경 -->
+											</div>
+											<div class="fake-etc-area"></div>
+										</div>
+									</a>
+									<div class="el-etc-wrap">
+										<div class="ly-left">
+											<div class="el-distance ty-gray"><span class="hidden-txt">시설까지의거리</span>150m</div>
+											<div class="se-checkkbox-favorite">
+												<input type="checkbox" title="시설 즐겨찾기" checked>
+											</div>
+										</div>
+										<div class="ly-right">
+											<button type="button" class="se-btn btn-normal btn-go-event ty-fit" title="이벤트 탭으로 이동">참여 가능 이벤트 <b class="el-result">3</b>개</button>
+										</div>
+									</div>
+								</li>
+								<li>
+									<a href="#">
+										<div class="el-eventlist">
+											<div class="el-titl-area">
+												<div class="ly-left">
+													<div class="cont-titl">
+														부산진구 어린이 청소년 도서관 부산진구 어린이 청소년 도서관
+													</div>
+													<div class="el-address">
+														<i class="se-ico ico-pin"></i><span class="addr-txt">부산 남구 유엔평화로 76번길 1</span>
+													</div>
+												</div>
+												<div class="ly-right">
+													<!-- 이미지없는경우 -->
+													<!-- <div class="event-img">
+														<img src="../../mobile_app/res/img/uiux/temp/img1.png" alt="">
+													</div> -->
+												</div>
+											</div>
+											<div class="el-info-area">
+												<!-- 2024-01-29 수정 : table -> list 마크업변경 -->
+												<div class="sp-list ty-list">
+													<dl>
+														<dt>위치정보</dt>
+														<dd>부산진구도서관 1층</dd>
+													</dl>
+													<dl>
+														<dt>운영시간</dt>
+														<dd>10:00 ~ 21:00</dd>
+													</dl>
+													<dl>
+														<dt>휴무일</dt>
+														<dd>매주 토,일요일</dd>
+													</dl>
+												</div>
+												<!-- //2024-01-29 수정 : table -> list 마크업변경 -->
+											</div>
+											<div class="fake-etc-area"></div>
+										</div>
+									</a>
+									<div class="el-etc-wrap">
+										<div class="ly-left">
+											<div class="el-distance ty-gray"><span class="hidden-txt">시설까지의거리</span>150m</div>
+											<div class="se-checkkbox-favorite">
+												<input type="checkbox" title="시설 즐겨찾기">
+											</div>
+										</div>
+										<div class="ly-right">
+											<button type="button" class="se-btn btn-normal btn-go-event ty-fit" title="이벤트 탭으로 이동">참여 가능 이벤트 <b class="el-result">3</b>개</button>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+						
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+		<div class="layer-control">
+			<a href="javascript:void(0)" role="button" class="se-btn btn-layer-panning" title="타이틀" aria-expanded="false"></a>
+			<!-- <button type="button" class="se-btn btn-layer-close" onclick="stLayer.panning.close($(this))" title="팝업닫기"></button>onclick="stLayer.panning.close($(this))" : 모달닫기 -->
+		</div>
+	</div>
+
+	<!-- 지도보기 -->
+	<button type="button" class="se-btn btn-map-show" onclick="stLayer.panning.close('#tempPop20')">지도보기</button>
+</div>
+<!-- //목록 레이어팝업(이벤트/시설) -->
+
+
+<!-- 상세 레이어팝업 -->
+<div id="tempPop30" class="sl-layer layer-panning" data-layername="city-detail"><!-- id : 퍼블확인용 임시ID, 개발에서필요한ID사용 -->
+	<div class="layer-layer">
+		<div class="layer-header ty-shadow-black" aria-hidden="true"><!-- 2024-03-13 수정 : 레이어 헤더 블랙쉐도우타입 class추가  -->
+			<div class="layer-titl-wrap">
+				<div class="layer-titl">
+					겨울새야 어딨니?
+				</div>
+			</div>
+		</div>
+		<div class="layer-container">
+			<div class="layer-inner ty-full">
+
+				<div class="eventdetail-wrap" data-layercont="event">
+					<!-- 요약영역 -->
+					<div class="event-summary-wrap" data-layerheight="summary">
+
+						<div class="el-eventlist">
+							<div class="el-status-wrap">
+								<div class="status-tag ing">접수중</div>
+								<div class="status-tag">신청 <span>20</span>/선착 <span>50</span></div>
+								<span class="se-ico ico-reserve">온라인예약</span>
+							</div>
+							<div class="el-titl-area">
+								<div class="ly-left">
+									<div class="cont-titl">
+										겨울새야 어딨니?
+									</div>
+									<div class="address-area">
+										<i class="se-ico ico-pin"></i> 부산 남구 유엔평화로 76번길
+									</div>
+								</div>
+								<div class="ly-right">
+									<div class="event-img">
+										<img src="../../mobile_app/res/img/uiux/temp/img.png" alt="">
+									</div>
+								</div>
+							</div>
+							<div class="el-info-area">
+								<!-- 2024-01-29 수정 : table -> list 마크업변경 -->
+								<div class="sp-list ty-list01">
+									<dl>
+										<dt>신청기간</dt>
+										<dd>2024.01.02 ~ 2024.03.29</dd>
+									</dl>
+									<dl>
+										<dt>운영기간</dt>
+										<dd>2024.01.02 ~ 2024.03.29</dd>
+									</dl>
+									<dl>
+										<dt>주소</dt>
+										<dd>부산 부산진구 가야대로 454번길 9</dd>
+									</dl>
+									<dl>
+										<dt>위치정보</dt>
+										<dd>2층 평생학습실</dd>
+									</dl>
+									<dl>
+										<dt>대상</dt>
+										<dd>제한없음</dd>
+									</dl>
+									<dl>
+										<dt>이용료</dt>
+										<dd>무료</dd>
+									</dl>
+								</div>
+								<!-- //2024-01-29 수정 : table -> list 마크업변경 -->
+							</div>
+							<div class="el-theme-wrap">
+								<span class="theme-tag">취미</span>
+								<span class="theme-tag">자기계발</span>
+								<span class="theme-tag">커뮤니티</span>
+							</div>
+						</div>
+
+					</div>
+					<!-- //요약영역 -->
+
+					<!-- 상세영역 -->
+					<div class="evnet-detail-wrap">
+
+						<div class="part-event-detail">
+							<div class="slider-event-detail-area">
+								<div class="swiper event-detail" data-slide-id="slider_event_detail">
+									<div class="swiper-wrapper">
+										<div class="swiper-slide">
+											<div class="el-eventdetail">
+												<div class="el-img-wrap">
+													<img src="../../mobile_app/res/img/uiux/temp/img3_1_big.png" alt="">
+												</div>
+											</div>
+										</div>
+										<div class="swiper-slide">
+											<div class="el-eventdetail">
+												<div class="el-img-wrap">
+													<img src="../../mobile_app/res/img/uiux/temp/img3_1_big.png" alt="">
+												</div>
+											</div>
+										</div>
+										<div class="swiper-slide">
+											<div class="el-eventdetail">
+												<div class="el-img-wrap">
+													<img src="../../mobile_app/res/img/uiux/temp/img3_1_big.png" alt="">
+												</div>
+											</div>
+										</div>
+										<div class="swiper-slide">
+											<div class="el-eventdetail">
+												<div class="el-img-wrap">
+													<img src="../../mobile_app/res/img/uiux/temp/img3_1_big.png" alt="">
+												</div>
+											</div>
+										</div>
+										<div class="swiper-slide">
+											<div class="el-eventdetail">
+												<div class="el-img-wrap">
+													<img src="../../mobile_app/res/img/uiux/temp/img3_1_big.png" alt="">
+												</div>
+											</div>
+										</div>
+									</div>
+									<button type="button" class="se-btn swiper-button-prev"></button>
+									<button type="button" class="se-btn swiper-button-next"></button>
+									<div class="swiper-pagination" role="img" aria-label="총 4번째 슬라이드 중 1번째"></div>
+								</div>
+							</div>
+	
+							<div class="detail-confirm-area">
+								<div class="el-status-wrap">
+									<div class="status-tag ing">접수중</div>
+									<!-- <div class="status-tag end">접수마감</div> -->
+									<div class="status-tag">신청 <span>20</span>/선착 <span>50</span></div>
+									<span class="se-ico ico-reserve">온라인예약</span>
+								</div>
+								<div class="el-titl-area">
+									<div class="ly-left">
+										<div class="page-titl">
+											겨울새야 어딨니?
+										</div>
+										<div class="el-address">
+											<i class="se-ico ico-pin"></i><span class="addr-txt">부산 남구 유엔평화로 76번길 1</span>
+										</div>
+									</div>
+								</div>
+								<div class="el-info-area">
+									<!-- 2024-01-29 수정 : table -> list 마크업변경 -->
+									<div class="sp-list ty-list01">
+										<dl>
+											<dt>신청기간</dt>
+											<dd>2024.01.02 ~ 2024.03.29</dd>
+										</dl>
+										<dl>
+											<dt>운영기간</dt>
+											<dd>2024.01.02 ~ 2024.03.29</dd>
+										</dl>
+										<dl>
+											<dt>운영시간</dt>
+											<dd>2시간</dd>
+										</dl>
+										<dl>
+											<dt>신청방법</dt>
+											<dd>온라인예약</dd>
+										</dl>
+										<dl>
+											<dt>예약방법</dt>
+											<dd>20명 추첨</dd>
+										</dl>
+										<dl>
+											<dt>발표일</dt>
+											<dd>2024.01.02</dd>
+										</dl>
+										<dl>
+											<dt>주소</dt>
+											<dd><a href="javascript:;" class="se-btn btn-txt-arrow">부산 부산진구 가야대로 454번길 9</a></dd>
+										</dl>
+										<dl>
+											<dt>위치정보</dt>
+											<dd>2층 평생학습실</dd>
+										</dl>
+										<dl>
+											<dt>대상</dt>
+											<dd>제한없음</dd>
+										</dl>
+										<dl>
+											<dt>이용료</dt>
+											<dd>무료</dd>
+										</dl>
+										<dl>
+											<dt>신청취소</dt>
+											<dd>담당자승인취소</dd>
+										</dl>
+										<dl>
+											<dt>문의</dt>
+											<dd><a href="tel:010-1234-5556" class="se-btn btn-tel" title="문의전화">010-1234-5556</a></dd>
+										</dl>
+									</div>
+									<!-- //2024-01-29 수정 : table -> list 마크업변경 -->
+								</div>
+								<div class="el-theme-wrap">
+									<span class="theme-tag">취미</span>
+									<span class="theme-tag">자기계발</span>
+									<span class="theme-tag">커뮤니티</span>
+								</div>
+							</div>
+							<div class="hr"></div>
+							<div class="board-detail-desc">
+								<div class="sect-titl-wrap">
+									<p class="cont-titl-sub">상세정보</p>
+								</div>
+								<p class="desc-txt">수용인원 : 20명</p>
+								<p class="desc-txt">상세 정보를 어쩌구 저쩌구 입력하실 수 있습니다..  텍스트 텍스트 텍스트 텍스트 어쩌구 저쩌구 텍스트 텍스트 텍스트 텍스트 어쩌구 저쩌구 텍스트 텍스트 텍스트 텍스트 어쩌구 저쩌구 입니다</p>
+							</div>
+							<div class="section pt0">
+								<div class="sect-titl-wrap">
+									<p class="cont-titl-sub">첨부파일</p>
+								</div>
+								<div class="file-wrap">
+									<a href="#none" class="se-btn btn-file-down" title="첨부파일">부산도서관 강의실 A 사용설명서.pdf</a>
+								</div>
+							</div>
+
+							<div class="hr"></div>
+							<div class="section sect-inline-date">
+								<div class="sect-titl-wrap">
+									<p class="cont-titl-sub">예약일자</p>
+									<p class="date-txt" data-datepicker="txt">2024.01.01</p>
+								</div>
+								<div class="datepicker-wrap">
+									<div class="inline-datepicker" data-datepicker="inline"></div>
+								</div>
+							</div>
+							<div class="section ty-bdt search-wrap">
+								<div class="sect-titl-wrap">
+									<p class="cont-titl-sub">예약시간</p>
+									<p class="date-txt">1시간 11:00 ~ 12:00</p>
+								</div>
+								<div class="search-check">
+									<div class="form-titl">오전</div>
+									<div class="scroll-x">
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk1-1" name="chk1" disabled title="오전 8시">
+											<label for="chk1-1">08:00</label>
+										</div>
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk1-2" name="chk1" title="오전 9시">
+											<label for="chk1-2">09:00</label>
+										</div>
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk1-3" name="chk1" title="오전 10시">
+											<label for="chk1-3">10:00</label>
+										</div>
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk1-4" name="chk1" title="오전 11시">
+											<label for="chk1-4">11:00</label>
+										</div>
+									</div>
+								</div>
+								<div class="search-check">
+									<div class="form-titl">오후</div>
+									<div class="scroll-x">
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk2-1" name="chk1" disabled title="오후 12시">
+											<label for="chk2-1">12:00</label>
+										</div>
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk2-2" name="chk1" title="오후 1시">
+											<label for="chk2-2">13:00</label>
+										</div>
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk2-3" name="chk1" title="오후 2시">
+											<label for="chk2-3">14:00</label>
+										</div>
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk2-4" name="chk1" title="오후 3시">
+											<label for="chk2-4">15:00</label>
+										</div>
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk2-5" name="chk1" title="오후 4시">
+											<label for="chk2-5">16:00</label>
+										</div>
+										<div class="se-radio ty-round">
+											<input type="radio" id="chk2-6" name="chk1" title="오후 5시">
+											<label for="chk2-6">17:00</label>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="hr"></div>
+							<div class="section">
+								<div class="formlist-wrap">
+									<ul>
+										<li>
+											<div class="form-titl-wrap">
+												<div class="form-titl">사용목적</div>
+												<div class="legend">
+													<span class="hidden-txt">현재입력된글자 수</span>
+													<span class="min">0</span>
+													/
+													<span class="hidden-txt">총 글자 수</span>
+													<span class="max">200</span>자
+												</div>
+											</div>
+											<div class="sp-formset">
+	
+	
+												<div class="se-textarea">
+													<textarea placeholder="입력해주세요" rows="4" title="사용목적"></textarea>
+												</div>
+											</div>
+										</li>
+										<li>
+											<div class="form-titl">행사명</div>
+											<div class="se-textfield">
+												<input type="text" placeholder="행사명 입력" title="행사명">
+												<span class="textfield-border"></span>
+												<div class="back">
+													<button type="button" class="se-btn textfield-clear" title="문구삭제"></button>
+												</div>
+											</div>
+										</li>
+										<li>
+											<div class="form-titl">단체명</div>
+											<div class="se-textfield">
+												<input type="text" placeholder="단체명 입력" title="단체명">
+												<span class="textfield-border"></span>
+												<div class="back">
+													<button type="button" class="se-btn textfield-clear" title="문구삭제"></button>
+												</div>
+											</div>
+										</li>
+										<li>
+											<div class="form-titl">할인(중복선택불가)</div>
+											<div class="split-box">
+												<div class="ly-cell">
+													<div class="se-checkbox">
+														<input type="checkbox" id="chk3-1">
+														<label for="chk3-1">다자녀 20%</label>
+													</div>
+												</div>
+												<div class="ly-cell">
+													<div class="se-checkbox">
+														<input type="checkbox" id="chk3-2">
+														<label for="chk3-2">장애인 30%</label>
+													</div>
+												</div>
+											</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+							<div class="hr"></div>
+							<div class="terms-area">
+								<div class="total-check-wrap">
+									<div class="se-checkbox">
+										<input type="checkbox" id="chk4">
+										<label for="chk4">아래 내역에 모두 동의합니다.</label>
+									</div>
+								</div>
+								<div class="terms-list-wrap">
+									<div class="terms-pack">
+										<div class="terms-list">
+											<ul>
+												<li>
+													<div class="se-checkbox">
+														<input type="checkbox" id="chk4-1">
+														<label for="chk4-1"><span class="point-txt">[필수]</span> 개인정보 제공 동의</label>
+													</div>
+													<button type="button" class="se-btn btn-terms" title="[필수] 개인정보 제공 동의 약관 상세보기"></button>
+												</li>
+												<li>
+													<div class="se-checkbox">
+														<input type="checkbox" id="chk4-2" title="[필수] 개인정보처리방침">
+														<label for="chk4-2"><span class="point-txt">[필수]</span> 개인정보처리방침</label>
+													</div>
+													<button type="button" class="se-btn btn-terms" title="[필수] 개인정보처리방침 약관 상세보기"></button>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="el-bottom-area">
+							<div class="btn-wrap">
+								<button type="button" class="se-btn btn-main ty-primary">예약</button>
+							</div>
+						</div>
+						
+					</div>
+					<!-- //상세영역 -->
+				</div>
+				
+			</div>
+		</div>
+		<div class="layer-control">
+			<a href="javascript:void(0)" role="button" class="se-btn btn-layer-panning" title="타이틀" aria-expanded="false"></a>
+			<button type="button" class="se-btn btn-layer-close" onclick="stLayer.panning.close($(this))" title="팝업닫기"></button><!-- onclick="stLayer.panning.close($(this))" : 모달닫기 -->
+		</div>
+	</div>
+</div>
+<!-- //상세 레이어팝업 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="city.js"></script></body></html>

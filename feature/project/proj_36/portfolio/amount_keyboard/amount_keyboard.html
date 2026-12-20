@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="format-detection" content="telephone=no" />
+
+		<title>[BNK]모바일 헌금 플랫폼 구축</title>
+
+		<!-- Publishing CSS -->
+		<link rel="stylesheet" href="../../mobile_app/resource/css/mgp/ui_plugin.css" />
+		<link rel="stylesheet" href="../../mobile_app/resource/css/mgp/ui_style.css" />
+
+		<!-- Publishing JS -->
+		<script src="../../mobile_app/resource/js/mgp/uiux/jquery-3.4.1.min.js"></script>
+		<script src="../../mobile_app/resource/js/mgp/uiux/jquery-ui-1.10.3.min.js"></script>
+		<script src="../../mobile_app/resource/js/mgp/uiux/ui_plugin.js"></script>
+		<script src="../../mobile_app/resource/js/mgp/uiux/ui_common.js"></script>
+	</head>
+	<body>
+		<!-- layout -->
+		<div class="layout page-offr-process">
+			<!-- header -->
+			<div class="header">
+				<div class="header-wrap">
+					<div class="left-area">
+						<button type="button" class="se-btn btn-back" title="뒤로가기"></button>
+						<h1 class="header-titl">헌금하기</h1>
+					</div>
+					<div class="right-area"></div>
+				</div>
+			</div>
+			<!-- //header -->
+
+			<!-- container -->
+			<div class="container">
+				<!-- 여기부터 컨텐츠 -->
+
+				<div class="content-frame page-offr-input fh-layout" data-layout="bg-gray02">
+					<div class="contents-area">
+						<div class="section ty-side16 fh-fit">
+							<div class="offr-target-wrap">
+								<div class="offr-target-list-wrap">
+									<!-- 헌금하는분이 여러명일때 (대리헌금 대상자 있을때) -->
+									<div class="offr-target-haslist">
+										<p class="offr-target-title">헌금하는 분</p>
+										<ul class="offr-target-list">
+											<li class="offr-target-item on">
+												<!--선택된 사람에 on 클래스 추가-->
+												<button type="button" class="se-btn" title="선택됨">
+													<span class="el-userinfo">
+														<span class="el-userimg ty-01">
+															<span class="img-wrap"></span>
+														</span>
+														<span class="username">양관식</span>
+													</span>
+												</button>
+											</li>
+											<li class="offr-target-item">
+												<button type="button" class="se-btn">
+													<span class="el-userinfo">
+														<span class="el-userimg ty-02">
+															<span class="img-wrap"></span>
+														</span>
+														<span class="username">오애순</span>
+													</span>
+												</button>
+											</li>
+											<li class="offr-target-item">
+												<button type="button" class="se-btn">
+													<span class="el-userinfo">
+														<span class="el-userimg ty-02">
+															<span class="img-wrap"></span>
+														</span>
+														<span class="username">양금명</span>
+													</span>
+												</button>
+											</li>
+										</ul>
+									</div>
+									<!-- // 헌금하는분이 여러명일때 (대리헌금 대상자 있을때) -->
+
+									<!-- 헌금하는분이 한명일때 -->
+									<div class="offr-target-nonelist" style="display: none">
+										<div class="offr-target-pick">
+											<div class="el-userimg ty-01">
+												<div class="img-wrap"></div>
+												<i class="se-ico icon-profile-cross"></i>
+											</div>
+											<div class="offr-target-txt">
+												<span>헌금하는 분</span>
+												<div class="se-select ty-pure selected">
+													<button type="button" class="se-btn btn-select" data-placeholder="" title="헌금하는 분">양관식(나)</button>
+													<div class="option-area">
+														<div class="option-wrap ty-default">
+															<button type="button" class="se-btn btn-option selected" title="선택됨">양관식(나)</button>
+															<button type="button" class="se-btn btn-option">양금명</button>
+															<button type="button" class="se-btn btn-option">오애순</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!-- //헌금하는분이 한명일때 -->
+
+									<button type="button" class="se-btn btn-target-add" title="헌금하는 분 추가하기"></button>
+								</div>
+							</div>
+
+							<div class="el-offrstep offrstep1">
+								<p class="offr-type">감사헌금</p>
+								<p class="offr-ask-txt">얼마 헌금할까요?</p>
+
+								<!-- 키보드 타겟 영역 -->
+								<div class="se-keyboard-value-area">
+									<div class="se-keyboard-number">
+										<div class="se-value" role="status" aria-live="polite" aria-atomic="true">
+											<span class="val-num" data-sekeyboard-target="val">0</span>
+											<span class="val-unit">원</span>
+											<button type="button" class="se-btn btn-sekeyboard-reset" data-sekeyboard="reset" title="입력값 초기화" style="display: block"></button>
+										</div>
+										<div class="se-value-summary">
+											<p clsaa="sum-val">
+												<span class="val-num">5만</span>
+												<span class="val-unit">원</span>
+											</p>
+											<p class="ofr-msg">출금가능금액&nbsp;<span data-sekeyboard-maxval="530000">530,000</span>원</p>
+											<p class="ofr-msg error" style="display: none">출금가능 금액을 초과하였습니다.</p>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 키보드 영역 -->
+							<div class="fh-bot">
+								<div class="se-keyboard-area" data-sekeyboard-case="ofe">
+									<div class="se-keyboard">
+										<div class="quicknum-wrap">
+											<button type="button" class="se-btn btn-sekeyboard-quicknum ty-light" data-sekeyboard="quicknum" data-sekeyboard-val="10000">+1만원</button>
+											<button type="button" class="se-btn btn-sekeyboard-quicknum ty-light" data-sekeyboard="quicknum" data-sekeyboard-val="50000">+5만원</button>
+											<button type="button" class="se-btn btn-sekeyboard-quicknum ty-light" data-sekeyboard="quicknum" data-sekeyboard-val="100000">+10만원</button>
+										</div>
+										<div class="num-wrap">
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="1">1</button>
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="2">2</button>
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="3">3</button>
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="4">4</button>
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="5">5</button>
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="6">6</button>
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="7">7</button>
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="8">8</button>
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="9">9</button>
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="00" aria-label="공공">00</button>
+											<!-- <button type="button" class="se-btn btn-sekeyboard-reset" data-sekeyboard="reset" title="초기화"></button> -->
+											<button type="button" class="se-btn btn-sekeyboard-num" data-sekeyboard="num" data-sekeyboard-val="0">0</button>
+											<button type="button" class="se-btn btn-sekeyboard-del" data-sekeyboard="del" title="삭제"></button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="contents-bottom-area fixed">
+						<div class="btn-wrap ty-split">
+							<button type="button" class="se-btn btn-main ty-primary">다음</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- //여기부터 컨텐츠 -->
+			</div>
+			<!-- //container -->
+		</div>
+		<!-- //layout -->
+
+		<script>
+			stKeyboard.init();
+			// stKeyboard.setMaxLength(5);
+
+			// 임시: 출금가능금액 초과 시 오류 문구 표시
+			(function () {
+				var $page = $('.page-offr-input');
+				var $error = $page.find('.ofr-msg.error');
+
+				function checkMaxAmount() {
+					var maxAmount = Number($page.find('[data-sekeyboard-maxval]').attr('data-sekeyboard-maxval'));
+					var amount = Number(stKeyboard.getValue());
+
+					if (amount > maxAmount) {
+						$error.show();
+					} else {
+						$error.hide();
+					}
+				}
+
+				$page.on('click.tempMaxAmount', '[data-sekeyboard]', checkMaxAmount);
+				checkMaxAmount();
+			})();
+		</script>
+	</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="format-detection" content="telephone=no" />
+
+		<title>모바일 헌금 · 롤링 피커 데모</title>
+
+		<!-- Publishing CSS -->
+		<link rel="stylesheet" href="../../mobile_app/resource/css/mgp/ui_plugin.css" />
+		<link rel="stylesheet" href="../../mobile_app/resource/css/mgp/ui_style.css" />
+
+		<!-- Publishing JS -->
+		<script src="../../mobile_app/resource/js/mgp/uiux/jquery-3.4.1.min.js"></script>
+		<script src="../../mobile_app/resource/js/mgp/uiux/jquery-ui-1.10.3.min.js"></script>
+		<script src="../../mobile_app/resource/js/mgp/uiux/ui_plugin.js"></script>
+		<script src="../../mobile_app/resource/js/mgp/uiux/ui_common.js"></script>
+	</head>
+	<body>
+		<div class="layout">
+			<!-- header -->
+			<div class="header">
+				<div class="header-wrap">
+					<div class="left-area">
+						<button type="button" class="se-btn btn-back" title="뒤로가기"></button>
+						<h1 class="header-titl">롤링 피커</h1>
+					</div>
+					<div class="right-area">
+						<button type="button" class="se-btn btn-home" title="홈으로"></button>
+						<button type="button" class="se-btn btn-menu" title="전체메뉴 열기" onclick="stTotalmenu.open('#tempIdTotalmenu')"></button>
+					</div>
+				</div>
+			</div>
+			<!-- //header -->
+
+			<div class="container">
+				<div class="content-frame">
+					<div class="contents-area">
+						<div class="section">
+							<div class="formlist">
+								<ul>
+									<li>
+										<div class="sp-formset-full ty-act">
+											<span class="textfield-titl required">날짜 선택</span>
+											<div class="sp-formgrid">
+												<div class="se-rolldate">
+													<input type="text" title="날짜 선택" value="2024.02.29" readonly data-mindate="2020.01.01" data-maxdate="2030.12.31" />
+													<button type="button" class="se-btn btn-rolldate" title="달력 열기"></button>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li>
+										<div class="sp-formset-full ty-act">
+											<span class="textfield-titl">날짜 선택 · 내림차순</span>
+											<div class="sp-formgrid">
+												<div class="se-rolldate">
+													<input type="text" title="생년월일" value="1986.05.05" readonly data-list-type="reverse" data-maxdate="today" />
+													<button type="button" class="se-btn btn-rolldate" title="달력 열기"></button>
+												</div>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div class="contents-bottom-area fixed">
+						<div class="btn-wrap ty-split">
+							<button type="button" class="se-btn btn-main ty-secondary">취소</button>
+							<button type="button" class="se-btn btn-main ty-primary">다음</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

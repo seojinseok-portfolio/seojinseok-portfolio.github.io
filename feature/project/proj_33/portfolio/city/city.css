@@ -1,0 +1,54 @@
+/* CIT0AA000100M 시연용 지도와 시간 눈금자. 팝업은 원본 스타일을 사용한다. */
+#map { position: relative; overflow: hidden; }
+#map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ms-slider .noUi-origin, .ms-ruler .ruler-unit .ruler .bar { transition: none; }
+.ms-slider .noUi-handle { background: none; }
+.ms-slider .noUi-handle::before, .ms-slider .noUi-handle::after { display: none; }
+.ms-slider .noUi-touch-area {
+	background: url('../../mobile_app/res/img/uiux/city/ruler_ball.png') center / 104px 50px no-repeat;
+	clip-path: circle(17.8px at 52px 21px);
+}
+.ms-slider .noUi-handle:focus-visible { outline: 2px solid #4168ff; outline-offset: -3px; }
+.ms-ruler-area .profile { overflow: visible; position: absolute; top: 20px; left: 0; width: 100%; height: 32px; z-index: 100; pointer-events: none; }
+.ms-ruler .ruler-unit.active .ruler .bar.full { background: #ee3d5e; opacity: 1; }
+/* 배경에 포함된 핀과 겹치는 원본 테스트 표시만 감춘다. */
+.map-wrap > .clustering, .map-wrap > .marker01, .map-wrap > .marker02, .map-wrap .now-poi { display: none; }
+#map .sample-layer {
+	position: absolute; left: 50%; top: 50%;
+	width: max(100vw, 45vh); aspect-ratio: 9 / 20;
+}
+#map .sample-layer button {
+	position: absolute; width: 38px; height: 38px; border-radius: 50%;
+	transform: translate(-50%, -50%); border: 0; background: transparent; cursor: pointer;
+}
+#map .sample-layer button:focus-visible { outline: 2px solid #385afa; }
+
+/* 태그 영역의 가로 스크롤 동작은 그대로 둔다. */
+.map-area .filter-result-wrap { scrollbar-width: none; }
+.map-area .filter-result-wrap::-webkit-scrollbar { display: none; }
+
+/* 샘플에 그림으로 포함된 숫자를 덮고 지도 배율과 독립된 크기로 표시한다. */
+#map .sample-layer { container-type: inline-size; }
+#map .sample-layer button::before {
+	content: attr(data-count);
+	position: absolute;
+	left: 50%; top: 50%;
+	transform: translate(-50%, -50%);
+	width: 5.85cqw; aspect-ratio: 1;
+	display: grid; place-items: center;
+	border-radius: 50%;
+	font: 700 var(--pin-size) / 1 Pretendard, sans-serif;
+	font-variant-numeric: tabular-nums;
+	background: #fff; color: #ee3a70;
+}
+#map .sample-layer button.solid::before { background: #ee4171; color: white; }
+#map .sample-layer button.cluster::before { width: 8cqw; pointer-events: none; background: #6078ef; color: white; }
+
+.se-btn.btn-my15city, .se-btn.btn-my15city.active {
+	position: relative; background: radial-gradient(circle, #202028 7.8px, transparent 8px); transform: none;
+}
+.se-btn.btn-my15city::after {
+	content: ''; position: absolute; top: 50%; left: 50%; width: 5px; height: 5px;
+	border: solid white; border-width: 0 1px 1px 0; transform: translate(-50%, -70%) rotate(45deg);
+}
+.se-btn.btn-my15city.active::after { transform: translate(-50%, -30%) rotate(225deg); }

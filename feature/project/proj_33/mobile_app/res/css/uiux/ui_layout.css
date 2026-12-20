@@ -1,0 +1,210 @@
+@charset "utf-8";
+/* v1.0 | 2024-03-11 */
+/*
+	※ 주석가이드
+	대분류간 빈 줄: 3줄
+	중분류간 빈 줄: 2줄
+	소분류간 빈 줄: 1줄
+*/
+
+/* ##############################################################
+	대분류
+############################################################## */
+/* 중분류 */
+
+
+/* 소분류 */
+
+
+
+/* ##############################################################
+	레이아웃 - z-index
+############################################################## */
+.sl-modal ~ .sl-modal ~ .sl-modal	{ z-index: 5200; }
+.sl-modal ~ .sl-modal 				{ z-index: 5100; }
+.sl-modal 							{ z-index: 5000; }
+.sl-layer.layer-my15city			{ z-index: 4600; }
+.sl-layer 							{ z-index: 4000; }
+.sl-layer.layer-city-search			{ z-index: 3500; }
+.layout .header						{ z-index: 3000; }
+.contents-bottom-area.fixed 		{ z-index: 2000; }
+
+
+
+/* ##############################################################
+	레이아웃 공통
+############################################################## */
+html, body, .layout { height: 100%; }
+
+/* 임시레이아웃 */
+.layout.temp .header { background: lightgray !important; }
+.layout.temp .header-wrap:after { content: '헤더'; display: block; font-size: 16px; line-height: 55px; }
+
+
+/* ##############################################################
+	header
+############################################################## */
+/* header 배치 */
+.layout .header { width: 100%; min-height: 55px; box-sizing: border-box; }
+.layout .header { position: fixed; top: 0; left: 0; }
+.layout .header .header-wrap { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 55px; padding: 0 20px; }
+.layout .header .header-wrap .left-area { position: relative; display: inline-flex; align-items: center; height: 100%; }
+.layout .header .header-wrap .right-area { display: inline-flex; align-items: center; height: 100%; }
+
+.layout .header .left-area .se-btn:first-child { margin-left: -5px; margin-right: 5px; }
+/* .layout .header .left-area .header-titl { margin-left: 5px; } */
+.layout .header .right-area .se-btn { margin-left: 15px; }
+.layout .header .right-area .se-btn:first-child { margin-left: 5px; }
+
+/* header 인터렉션 / 동일인터렉션 (.layout .header / .sl-layer.layer-panning .layer-header.ty-shadow-black) */
+.layout .header { transition: box-shadow 300ms cubic-bezier(0.33, 1, 0.68, 1), background 100ms cubic-bezier(0.33, 1, 0.68, 1); }
+
+/* header 요소 */
+.header .header-titl { display: inline-block; vertical-align: middle; font-size: 16px; font-weight: 500; color: var(--color-basic01); line-height: 20px; }
+.header .se-btn.btn-home { width: 30px; height: 30px; background: url('../../img/uiux/layout/btn_home.svg') no-repeat center; }
+.header .se-btn.btn-back { width: 30px; height: 30px; background: url('../../img/uiux/layout/btn_back.svg') no-repeat center; }
+.header .se-btn.btn-idcard { width: 30px; height: 30px; background: url('../../img/uiux/layout/btn_idcard.svg') no-repeat center; }
+.header .se-btn.btn-totalmenu { width: 30px; height: 30px; background: url('../../img/uiux/layout/btn_totalmenu.svg') no-repeat center; }
+.header .se-btn.btn-alarm { position: relative; width: 30px; height: 30px; background: url('../../img/uiux/layout/btn_alarm.svg') no-repeat center; }
+.header .se-btn.btn-alarm.new::after { content: ''; display: block; width: 4px; height: 4px; border: 4px solid #ffffff; border-radius: 50%; background-color: #FF395C; }
+.header .se-btn.btn-alarm.new::after { position: absolute; top: -3px; right: 3px; }
+
+
+/* header - 상단고정(기본) */
+.layout .header.fixed { background: #ffffff; box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.06); }
+.layout .header.fixed .header-titl.hidden-txt { position: unset; width: auto; height: auto; font-size: 16px; margin: 0; padding: 0; border: 0; white-space: normal; clip: unset; clip-path: unset; }
+
+
+/* header - type(white shadow bg) | 15분도시 */
+.layout .header.ty-shadow:before { content: ''; background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 61.11%, rgba(255, 255, 255, 0.00) 99.97%); }
+.layout .header.ty-shadow:before { position: absolute; top: -34px; left: 0; right: 0; bottom: -10px; }
+/* .layout .header.ty-none-shadow.fixed { box-shadow: none; } */
+
+
+/* header - type(shadow black bg) | 이미지들어가는 각종 상세화면*/
+.layout .header.ty-shadow-black { background: none; box-shadow: none; }
+.layout .header.ty-shadow-black:before { content: ''; background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 62.49%, rgba(0, 0, 0, 0.00) 99.97%); }
+.layout .header.ty-shadow-black:before { position: absolute; top: -24px; left: 0; right: 0; bottom: -10px; }
+.layout .header.ty-shadow-black .header-titl { color: #ffffff; }
+.layout .header.ty-shadow-black .se-btn.btn-home { background-image: url('../../img/uiux/layout/btn_home_white.svg'); }
+.layout .header.ty-shadow-black .se-btn.btn-back { background-image: url('../../img/uiux/layout/btn_back_white.svg');  }
+.layout .header.ty-shadow-black .se-btn.btn-totalmenu { background-image: url('../../img/uiux/layout/btn_totalmenu_white.svg'); }
+
+.layout .header.ty-shadow-black.fixed { background: #ffffff; box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.06); }
+.layout .header.ty-shadow-black.fixed:before { display: none; }
+.layout .header.ty-shadow-black.fixed .header-titl { color: var(--color-basic01); }
+.layout .header.ty-shadow-black.fixed .header-titl.hidden-txt { position: unset; width: auto; height: auto; font-size: 16px; margin: 0; padding: 0; border: 0; white-space: normal; clip: unset; clip-path: unset; }
+.layout .header.ty-shadow-black.fixed .se-btn.btn-home { background-image: url('../../img/uiux/layout/btn_home.svg'); }
+.layout .header.ty-shadow-black.fixed .se-btn.btn-back { background-image: url('../../img/uiux/layout/btn_back.svg');  }
+.layout .header.ty-shadow-black.fixed .se-btn.btn-totalmenu { background-image: url('../../img/uiux/layout/btn_totalmenu.svg'); }
+
+/* 인터렉션 / 동일 인터렉션 (.layout .header.ty-shadow-black .header-titl / .sl-layer.layer-panning .layer-header .layer-titl) */
+.layout .header.ty-shadow-black .header-titl { opacity: 0; transform: translatey(10px); transition: 400ms cubic-bezier(0.33, 1, 0.68, 1); }
+.layout .header.ty-shadow-black.fixed .header-titl { opacity: 1; transform: translatey(0); }
+
+
+
+/* ##############################################################
+	container
+############################################################## */
+.layout .container { height: 100%; }
+.layout .container .container-inner { height: 100%; box-sizing: border-box; }
+.layout .container .contents-area { min-height: 100%; padding-top: 55px; box-sizing: border-box; }
+.layout .container .contents-area.ty-fit { height: 100%; }
+.layout .container .contents-area.ty-fit .contents { height: 100%; }
+
+.layout .container .contents-area[data-layout-type="top-expand"] { padding-top: 0; }
+
+
+
+/* ##############################################################
+	contents-bottom
+############################################################## */
+.contents-bottom-area { background: #ffffff; box-shadow: 0 -10px 10px #ffffff; }
+.contents-bottom-area.fixed { position: fixed; bottom: 0; left: 0; right: 0; }
+
+/* 버튼wrap */
+.layout .btn-wrap { padding: 0 20px 15px; }
+.layout .btn-wrap.ty-split { display: flex; }
+.layout .btn-wrap.ty-split .se-btn.btn-main.ty-secondary { width: 30%; min-width: 95px; }
+.layout .btn-wrap.ty-split .se-btn + .se-btn { margin-left: 10px; }
+
+
+
+/* ##############################################################
+	contents-bottom (다중예약버튼영역) | 이벤트상세
+############################################################## */
+.contents-bottom-area.ty-reserve { box-shadow: none; }
+.reserve-btn-wrap { z-index: 500; position: relative; display: flex; padding: 15px 20px; background: #393a51; }
+.reserve-btn-wrap > .ly-cell { width: 100%; }
+
+.se-btn.btn-reservelist-ctrl { display: none; position: relative; width: 82px; height: 30px; background-position: center bottom 6px, center; background-image: url('../../img/uiux/layout/btn_reservelist_close.svg'), url('../../img/uiux/btn_reservelist_bg.svg'); background-repeat: no-repeat; }
+.se-btn.btn-reservelist-ctrl { position: absolute; top: -24px; right: 15px; }
+.contents-bottom-area.ty-reserve.expand .se-btn.btn-reservelist-ctrl { background-image: url('../../img/uiux/layout/btn_reservelist_open.svg'), url('../../img/uiux/btn_reservelist_bg.svg');  }
+
+/* 하단고정버튼 영역 */
+.pay-wrap .pay-titl { font-size: 14px; line-height: 22px; color: #ffffff; }
+.pay-wrap .pay-val { font-size: 20px; line-height: 28px; font-weight: 600; color: #ffffff; }
+.btn-main.ty-primary .reserve-num { display: inline-block; text-align: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; font-size: 14px; color: var(--color-primary); line-height: 22px; border-radius: 25px; background: #ffffff; }
+.btn-main.ty-primary .reserve-num { vertical-align: top; margin-left: 6px; }
+
+/* 옵션 - 다중예약버튼영역 | 확장/축소 */
+.reservelist-wrap .reservelist-box { overflow: hidden; border-radius: 12px; }
+.contents-bottom-area.ty-reserve.expand .reservelist-wrap .reservelist-box { overflow: auto; max-height: 350px; }
+
+/* 옵션 - 장바구니목록 | 2개이상일시 안보임 */
+.contents-bottom-area.ty-reserve:not(.expand) .reservelist-box li:nth-child(2) ~ li { display: none; }
+
+
+/* 장바구니목록 영역 */
+.reservelist-wrap { padding: 20px 20px 85px; border-radius: 24px 0 0 0; background: #393a51; }
+.reservelist-wrap { position: absolute; bottom: 0; left: 0; right: 0; }
+.reservelist-wrap ul li + li { margin-top: 10px; }
+
+.el-reservelist { position: relative; border-radius: 12px; padding: 8px 36px 8px 16px; border: 1px solid rgba(255, 255, 255, 0.1); box-sizing: border-box; color: #ffffff; background: rgba(236, 239, 253, 0.08); }
+.el-reservelist { display: flex; align-items: start; }
+.el-reservelist .cell-category { flex: none; min-width: 40px; font-size: 13px; line-height: 22px; }
+.el-reservelist .cell-category .reserve-listnum { display: inline-block; width: 13px; }
+.el-reservelist .cell-category .reserve-status { display: inline-block; }
+.el-reservelist .cell-category .reserve-status.ty-hold { color: #f0c260; }
+.el-reservelist .cell-cont { padding-left: 12px; width: 100%; box-sizing: border-box; }
+.el-reservelist .se-btn.btn-reserve-del { width: 30px; height: 30px; background: url('../../img/uiux/layout/btn_reservelist_delete.svg') no-repeat center; }
+.el-reservelist .se-btn.btn-reserve-del { position: absolute; top: 3px; right: 3px; }
+
+.el-reservelist .reserve-date { font-size: 14px; line-height: 22px; }
+.el-reservelist .reserve-option { font-size: 14px; line-height: 22px; float: left; }
+.el-reservelist .reserve-option .opt-cell { position: relative; display: inline-block; }
+.el-reservelist .reserve-option .opt-cell + .opt-cell:before { content: ''; display: inline-block; margin: 0 6px 0 4px; width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, .5); }
+.el-reservelist .reserve-option .opt-cell + .opt-cell:before { position: relative; top: -3px; }
+.el-reservelist .reserve-pay { font-size: 14px; line-height: 22px; font-weight: 600; }
+.el-reservelist .reserve-pay { float: right; margin-right: -20px; }
+
+
+
+/* ##############################################################
+	15분도시 레이아웃요소
+############################################################## */
+.titl-loca-wrap { display: inline-block; }
+.titl-loca { position: relative; display: inline-block; vertical-align: middle; font-size: 16px; line-height: 20px; font-weight: 500; }
+.titl-loca-wrap .titl-loca + .titl-loca { margin-left: 15px; ; }
+.titl-loca-wrap .titl-loca + .titl-loca:before { content:''; display: block; width: 3px; height: 3px; border-radius: 50%; background: rgba(32, 32, 40, 0.2); }
+.titl-loca-wrap .titl-loca + .titl-loca:before { position: absolute; top: 50%; left: -11px; transform: translateY(-50%); }
+.se-btn.btn-my15city { width: 30px; height: 30px; background: url('../../img/uiux/layout/btn_current_location.svg') no-repeat center; }
+.se-btn.btn-my15city.active { transform: rotate(180deg); }
+
+
+
+
+/* ##############################################################
+	하단노치영역
+############################################################## */
+/* 
+.header { padding-top: env(safe-area-inset-top); }
+.contents-bottom-area { padding-bottom: env(safe-area-inset-bottom); }
+
+.sl-modal.modal-full .modal-footer { padding-bottom: env(safe-area-inset-bottom); }
+.sl-modal.modal-bottom .modal-footer { padding-bottom: env(safe-area-inset-bottom); }
+.sl-modal.modal-select .modal-layer .modal-container .modal-inner { padding-bottom: calc(5px + env(safe-area-inset-bottom)) !important; }
+.sl-modal.modal-picker .modal-layer .modal-container .modal-inner { padding-bottom: env(safe-area-inset-bottom) ; } 
+
+*/

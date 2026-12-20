@@ -1,0 +1,482 @@
+@charset "utf-8";
+/* ※ 분류구분(중분류 생략 가능) ※ */
+/* #################################################################################
+	대
+################################################################################# */
+/* ---------------------------------------------------------------------------------
+	중
+--------------------------------------------------------------------------------- */
+/* 소 */
+/* #################################################################################
+	리셋
+################################################################################# */
+/*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */
+html { line-height: 1.15; text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+main { display: block; }
+h1 { font-size: 2em; margin: 0.67em 0; }
+hr { box-sizing: content-box; height: 0; overflow: visible; }
+pre { font-family: monospace, monospace; font-size: 1em; }
+a { background-color: transparent; }
+abbr[title] { border-bottom: none; text-decoration: underline; text-decoration: underline dotted; }
+b, strong { font-weight: bolder; }
+code, kbd, samp { font-family: monospace, monospace; font-size: 1em; }
+small { font-size: 80%; }
+sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+sub { bottom: -0.25em; }
+sup { top: -0.5em; }
+img { border-style: none; }
+button, input, optgroup, select, textarea { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0; }
+button, input { overflow: visible; }
+button, select { text-transform: none; }
+button, [type="button"], [type="reset"], [type="submit"] { appearance: button; -webkit-appearance: button; }
+button::-moz-focus-inner, [type="button"]::-moz-focus-inner, [type="reset"]::-moz-focus-inner, [type="submit"]::-moz-focus-inner { border-style: none; padding: 0; }
+button:-moz-focusring, [type="button"]:-moz-focusring, [type="reset"]:-moz-focusring, [type="submit"]:-moz-focusring { outline: 1px dotted ButtonText; }
+fieldset { padding: 0.35em 0.75em 0.625em; }
+legend { box-sizing: border-box; color: inherit; display: table; max-width: 100%; padding: 0; white-space: normal; }
+progress { vertical-align: baseline; }
+textarea { overflow: auto; }
+[type="checkbox"], [type="radio"] { box-sizing: border-box; padding: 0; }
+[type="number"]::-webkit-inner-spin-button, [type="number"]::-webkit-outer-spin-button { height: auto; }
+[type="search"] { appearance: textfield; -webkit-appearance: textfield; outline-offset: -2px; }
+[type="search"]::-webkit-search-decoration { -webkit-appearance: none; }
+::-webkit-file-upload-button { -webkit-appearance: button; font: inherit; }
+details { display: block; }
+summary { display: list-item; }
+template { display: none; }
+[hidden] { display: none; }
+
+/* #################################################################################
+	추가리셋
+################################################################################# */
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, h4, h5, h6, p, figure { margin: 0; padding: 0; }
+ul, li, ol, li, dl, dt, dd { margin: 0; padding: 0; list-style: none; }
+img { vertical-align: top; }
+a, a:link, a:visited, a:hover { text-decoration: none; color: inherit; }
+button { -webkit-appearance: none; -moz-appearance: none; appearance: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* #################################################################################
+	폰트
+################################################################################# */
+/* ---------------------------------------------------------------------------------
+	기본 폰트 - 프리텐다드
+	100	Thin
+	200	ExtraLight
+	300	Light
+	400	Regular
+	500	Medium
+	600	SemiBold
+	700	Bold
+	800	ExtraBold
+	900	Black
+--------------------------------------------------------------------------------- */
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/Pretendard-Thin.woff2") format("woff2");
+	font-weight: 100;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/Pretendard-ExtraLight.woff2") format("woff2");
+	font-weight: 200;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/Pretendard-Light.woff2") format("woff2");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/Pretendard-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/Pretendard-Medium.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/Pretendard-SemiBold.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/Pretendard-Bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/Pretendard-ExtraBold.woff2") format("woff2");
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/Pretendard-Black.woff2") format("woff2");
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* portfolio subset start */
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/folio_400.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+20-7E,U+A0,U+A9,U+B7,U+2014,U+2018-2019,U+203B,U+2161,U+2192-2193,U+2197,U+21BB,U+25B6-25B7,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC12,U+AC15,U+AC19,U+AC1C-AC1D,U+AC24,U+AC31,U+AC70,U+AC74,U+AC77-AC78,U+AC80,U+AC8C,U+ACA8-ACAA,U+ACAC,U+ACB0,U+ACB8-ACB9,U+ACBC-ACBD,U+ACC4,U+ACE0,U+ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD00,U+AD50,U+AD6C-AD6D,U+AD7F,U+AD8C,U+ADC0,U+ADDC,U+ADF8,U+ADFC,U+AE00,U+AE08,U+AE30,U+AE38,U+AE40-AE41,U+AE45,U+AE4A,U+AE4C,U+AE68,U+AED8,U+AF34,U+AFBC,U+AFC8,U+AFD4,U+B00C,U+B014,U+B01D,U+B044,U+B04C,U+B05D,U+B08C,U+B098,U+B09C,U+B0A0,U+B0A8,U+B0B4,U+B108,U+B10C,U+B110,U+B118,U+B124,U+B137,U+B144,U+B17C,U+B192,U+B204,U+B208,U+B20C,U+B234,U+B274,U+B290,U+B294,U+B298,U+B2A5-B2A6,U+B2C8,U+B2DD,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F4,U+B2F7,U+B2F9,U+B300,U+B354,U+B358,U+B370,U+B3C4-B3C5,U+B3CC,U+B3D9,U+B3FC,U+B418,U+B41C,U+B420,U+B428-B429,U+B450,U+B4A4,U+B4C8,U+B4DC-B4DD,U+B4E0,U+B4E4,U+B4EC,U+B4F1,U+B514,U+B529,U+B530,U+B54C,U+B5A0,U+B5A4,U+B5BB-B5BC,U+B610,U+B77C-B77D,U+B780,U+B78C,U+B790,U+B798-B799,U+B79C,U+B7A9,U+B7AB,U+B7B5,U+B7C9,U+B7EC,U+B7F0,U+B7FD,U+B807-B808,U+B80C,U+B824-B825,U+B828,U+B82C,U+B835,U+B838,U+B840,U+B85C-B85D,U+B860,U+B864,U+B8CC,U+B8F0,U+B958,U+B960,U+B974,U+B978,U+B97C,U+B984,U+B9AC,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9BF,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9DD-B9DE,U+B9E1,U+B9E5,U+B9E8,U+BA38,U+BA3C,U+BA40,U+BA48,U+BA54,U+BA58,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BAB0,U+BABB,U+BB34,U+BB36,U+BB38,U+BB3C,U+BBF8,U+BBFC,U+BC00,U+BC0D,U+BC0F,U+BC14,U+BC16,U+BC18,U+BC1B-BC1C,U+BC29,U+BC30-BC31,U+BC45,U+BC84,U+BC88,U+BC94-BC95,U+BCA0,U+BCA4,U+BCC0,U+BCC4,U+BCD1,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD05,U+BD80,U+BD84,U+BD88,U+BD99,U+BDF0,U+BE0C,U+BE14,U+BE44,U+BE4C,U+BE60,U+C0AC-C0AD,U+C0B0,U+C0B4,U+C0C1,U+C0C8-C0C9,U+C0D8,U+C0DD,U+C11C-C11D,U+C120,U+C124,U+C131,U+C138,U+C13C,U+C140,U+C149,U+C14B,U+C154,U+C158,U+C18C-C18D,U+C190,U+C218-C219,U+C21C,U+C220,U+C228,U+C22B,U+C27C,U+C288,U+C2A4,U+C2AC,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C2EC,U+C2F1,U+C2F6,U+C4F0,U+C4F8,U+C544-C545,U+C548,U+C54A,U+C54C,U+C558-C559,U+C560-C561,U+C571,U+C57C-C57D,U+C591,U+C5B4-C5B5,U+C5B8,U+C5BB,U+C5C5-C5C8,U+C5D0,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C601,U+C608,U+C624,U+C628,U+C62C,U+C62E,U+C635,U+C640,U+C644,U+C65C,U+C678,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C0,U+C6C3,U+C6CC,U+C6D0,U+C6D4,U+C6E0,U+C6F9,U+C704,U+C720-C721,U+C724,U+C728,U+C735,U+C73C,U+C740,U+C744,U+C74C,U+C751,U+C758,U+C774-C775,U+C778,U+C77C-C77D,U+C784-C785,U+C788,U+C790-C791,U+C798,U+C7A0-C7A1,U+C7A5,U+C7AC,U+C7C1,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C-C81D,U+C838,U+C84C,U+C870,U+C874,U+C881,U+C885,U+C88B-C88C,U+C8FC,U+C900,U+C904,U+C911,U+C988-C989,U+C990,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9D5,U+C9DC,U+C9E7,U+CABD,U+CC28-CC29,U+CC38,U+CC3D-CC3E,U+CC44-CC45,U+CC98-CC99,U+CC9C,U+CCAB,U+CCAD,U+CCB4,U+CCD0,U+CD08,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA9,U+CDB0,U+CDCC,U+CE20,U+CE58-CE59,U+CE5C,U+CE60,U+CE68,U+CE6D,U+CE74,U+CEE4,U+CEE8,U+CEEC,U+CEF4,U+CF00,U+CF1C,U+CF54,U+CF58,U+CF5C,U+D06C,U+D070,U+D074,U+D07C,U+D0A4,U+D0C0,U+D0D0,U+D0D5,U+D0DC-D0DD,U+D0ED,U+D130,U+D140,U+D14C-D14D,U+D150,U+D15C,U+D1A0,U+D1B5,U+D22C,U+D2B8-D2B9,U+D2BC,U+D2F0-D2F1,U+D300,U+D305,U+D30C,U+D310,U+D31D,U+D328,U+D37C,U+D398,U+D3B4,U+D3B8,U+D3BC,U+D3EC,U+D3F0,U+D3F4,U+D3FC,U+D45C,U+D478,U+D488,U+D504,U+D508,U+D50C,U+D53C,U+D540,U+D544,U+D54D,U+D551,U+D558-D559,U+D55C,U+D560,U+D568-D569,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D5CC,U+D5D8,U+D5E4,U+D5EC,U+D604,U+D611,U+D615,U+D638,U+D63C,U+D648,U+D654-D655,U+D658,U+D65C,U+D669,U+D68C-D68D,U+D69F,U+D6A8,U+D6C4,U+D720,U+D734,U+D750,U+D788,U+D799;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/folio_500.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+20-7E,U+A0,U+A9,U+B7,U+2014,U+2018-2019,U+203B,U+2161,U+2192-2193,U+2197,U+21BB,U+25B6-25B7,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC12,U+AC15,U+AC19,U+AC1C-AC1D,U+AC24,U+AC31,U+AC70,U+AC74,U+AC77-AC78,U+AC80,U+AC8C,U+ACA8-ACAA,U+ACAC,U+ACB0,U+ACB8-ACB9,U+ACBC-ACBD,U+ACC4,U+ACE0,U+ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD00,U+AD50,U+AD6C-AD6D,U+AD7F,U+AD8C,U+ADC0,U+ADDC,U+ADF8,U+ADFC,U+AE00,U+AE08,U+AE30,U+AE38,U+AE40-AE41,U+AE45,U+AE4A,U+AE4C,U+AE68,U+AED8,U+AF34,U+AFBC,U+AFC8,U+AFD4,U+B00C,U+B014,U+B01D,U+B044,U+B04C,U+B05D,U+B08C,U+B098,U+B09C,U+B0A0,U+B0A8,U+B0B4,U+B108,U+B10C,U+B110,U+B118,U+B124,U+B137,U+B144,U+B17C,U+B192,U+B204,U+B208,U+B20C,U+B234,U+B274,U+B290,U+B294,U+B298,U+B2A5-B2A6,U+B2C8,U+B2DD,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F4,U+B2F7,U+B2F9,U+B300,U+B354,U+B358,U+B370,U+B3C4-B3C5,U+B3CC,U+B3D9,U+B3FC,U+B418,U+B41C,U+B420,U+B428-B429,U+B450,U+B4A4,U+B4C8,U+B4DC-B4DD,U+B4E0,U+B4E4,U+B4EC,U+B4F1,U+B514,U+B529,U+B530,U+B54C,U+B5A0,U+B5A4,U+B5BB-B5BC,U+B610,U+B77C-B77D,U+B780,U+B78C,U+B790,U+B798-B799,U+B79C,U+B7A9,U+B7AB,U+B7B5,U+B7C9,U+B7EC,U+B7F0,U+B7FD,U+B807-B808,U+B80C,U+B824-B825,U+B828,U+B82C,U+B835,U+B838,U+B840,U+B85C-B85D,U+B860,U+B864,U+B8CC,U+B8F0,U+B958,U+B960,U+B974,U+B978,U+B97C,U+B984,U+B9AC,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9BF,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9DD-B9DE,U+B9E1,U+B9E5,U+B9E8,U+BA38,U+BA3C,U+BA40,U+BA48,U+BA54,U+BA58,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BAB0,U+BABB,U+BB34,U+BB36,U+BB38,U+BB3C,U+BBF8,U+BBFC,U+BC00,U+BC0D,U+BC0F,U+BC14,U+BC16,U+BC18,U+BC1B-BC1C,U+BC29,U+BC30-BC31,U+BC45,U+BC84,U+BC88,U+BC94-BC95,U+BCA0,U+BCA4,U+BCC0,U+BCC4,U+BCD1,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD05,U+BD80,U+BD84,U+BD88,U+BD99,U+BDF0,U+BE0C,U+BE14,U+BE44,U+BE4C,U+BE60,U+C0AC-C0AD,U+C0B0,U+C0B4,U+C0C1,U+C0C8-C0C9,U+C0D8,U+C0DD,U+C11C-C11D,U+C120,U+C124,U+C131,U+C138,U+C13C,U+C140,U+C149,U+C14B,U+C154,U+C158,U+C18C-C18D,U+C190,U+C218-C219,U+C21C,U+C220,U+C228,U+C22B,U+C27C,U+C288,U+C2A4,U+C2AC,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C2EC,U+C2F1,U+C2F6,U+C4F0,U+C4F8,U+C544-C545,U+C548,U+C54A,U+C54C,U+C558-C559,U+C560-C561,U+C571,U+C57C-C57D,U+C591,U+C5B4-C5B5,U+C5B8,U+C5BB,U+C5C5-C5C8,U+C5D0,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C601,U+C608,U+C624,U+C628,U+C62C,U+C62E,U+C635,U+C640,U+C644,U+C65C,U+C678,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C0,U+C6C3,U+C6CC,U+C6D0,U+C6D4,U+C6E0,U+C6F9,U+C704,U+C720-C721,U+C724,U+C728,U+C735,U+C73C,U+C740,U+C744,U+C74C,U+C751,U+C758,U+C774-C775,U+C778,U+C77C-C77D,U+C784-C785,U+C788,U+C790-C791,U+C798,U+C7A0-C7A1,U+C7A5,U+C7AC,U+C7C1,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C-C81D,U+C838,U+C84C,U+C870,U+C874,U+C881,U+C885,U+C88B-C88C,U+C8FC,U+C900,U+C904,U+C911,U+C988-C989,U+C990,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9D5,U+C9DC,U+C9E7,U+CABD,U+CC28-CC29,U+CC38,U+CC3D-CC3E,U+CC44-CC45,U+CC98-CC99,U+CC9C,U+CCAB,U+CCAD,U+CCB4,U+CCD0,U+CD08,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA9,U+CDB0,U+CDCC,U+CE20,U+CE58-CE59,U+CE5C,U+CE60,U+CE68,U+CE6D,U+CE74,U+CEE4,U+CEE8,U+CEEC,U+CEF4,U+CF00,U+CF1C,U+CF54,U+CF58,U+CF5C,U+D06C,U+D070,U+D074,U+D07C,U+D0A4,U+D0C0,U+D0D0,U+D0D5,U+D0DC-D0DD,U+D0ED,U+D130,U+D140,U+D14C-D14D,U+D150,U+D15C,U+D1A0,U+D1B5,U+D22C,U+D2B8-D2B9,U+D2BC,U+D2F0-D2F1,U+D300,U+D305,U+D30C,U+D310,U+D31D,U+D328,U+D37C,U+D398,U+D3B4,U+D3B8,U+D3BC,U+D3EC,U+D3F0,U+D3F4,U+D3FC,U+D45C,U+D478,U+D488,U+D504,U+D508,U+D50C,U+D53C,U+D540,U+D544,U+D54D,U+D551,U+D558-D559,U+D55C,U+D560,U+D568-D569,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D5CC,U+D5D8,U+D5E4,U+D5EC,U+D604,U+D611,U+D615,U+D638,U+D63C,U+D648,U+D654-D655,U+D658,U+D65C,U+D669,U+D68C-D68D,U+D69F,U+D6A8,U+D6C4,U+D720,U+D734,U+D750,U+D788,U+D799;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/folio_600.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+20-7E,U+A0,U+A9,U+B7,U+2014,U+2018-2019,U+203B,U+2161,U+2192-2193,U+2197,U+21BB,U+25B6-25B7,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC12,U+AC15,U+AC19,U+AC1C-AC1D,U+AC24,U+AC31,U+AC70,U+AC74,U+AC77-AC78,U+AC80,U+AC8C,U+ACA8-ACAA,U+ACAC,U+ACB0,U+ACB8-ACB9,U+ACBC-ACBD,U+ACC4,U+ACE0,U+ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD00,U+AD50,U+AD6C-AD6D,U+AD7F,U+AD8C,U+ADC0,U+ADDC,U+ADF8,U+ADFC,U+AE00,U+AE08,U+AE30,U+AE38,U+AE40-AE41,U+AE45,U+AE4A,U+AE4C,U+AE68,U+AED8,U+AF34,U+AFBC,U+AFC8,U+AFD4,U+B00C,U+B014,U+B01D,U+B044,U+B04C,U+B05D,U+B08C,U+B098,U+B09C,U+B0A0,U+B0A8,U+B0B4,U+B108,U+B10C,U+B110,U+B118,U+B124,U+B137,U+B144,U+B17C,U+B192,U+B204,U+B208,U+B20C,U+B234,U+B274,U+B290,U+B294,U+B298,U+B2A5-B2A6,U+B2C8,U+B2DD,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F4,U+B2F7,U+B2F9,U+B300,U+B354,U+B358,U+B370,U+B3C4-B3C5,U+B3CC,U+B3D9,U+B3FC,U+B418,U+B41C,U+B420,U+B428-B429,U+B450,U+B4A4,U+B4C8,U+B4DC-B4DD,U+B4E0,U+B4E4,U+B4EC,U+B4F1,U+B514,U+B529,U+B530,U+B54C,U+B5A0,U+B5A4,U+B5BB-B5BC,U+B610,U+B77C-B77D,U+B780,U+B78C,U+B790,U+B798-B799,U+B79C,U+B7A9,U+B7AB,U+B7B5,U+B7C9,U+B7EC,U+B7F0,U+B7FD,U+B807-B808,U+B80C,U+B824-B825,U+B828,U+B82C,U+B835,U+B838,U+B840,U+B85C-B85D,U+B860,U+B864,U+B8CC,U+B8F0,U+B958,U+B960,U+B974,U+B978,U+B97C,U+B984,U+B9AC,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9BF,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9DD-B9DE,U+B9E1,U+B9E5,U+B9E8,U+BA38,U+BA3C,U+BA40,U+BA48,U+BA54,U+BA58,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BAB0,U+BABB,U+BB34,U+BB36,U+BB38,U+BB3C,U+BBF8,U+BBFC,U+BC00,U+BC0D,U+BC0F,U+BC14,U+BC16,U+BC18,U+BC1B-BC1C,U+BC29,U+BC30-BC31,U+BC45,U+BC84,U+BC88,U+BC94-BC95,U+BCA0,U+BCA4,U+BCC0,U+BCC4,U+BCD1,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD05,U+BD80,U+BD84,U+BD88,U+BD99,U+BDF0,U+BE0C,U+BE14,U+BE44,U+BE4C,U+BE60,U+C0AC-C0AD,U+C0B0,U+C0B4,U+C0C1,U+C0C8-C0C9,U+C0D8,U+C0DD,U+C11C-C11D,U+C120,U+C124,U+C131,U+C138,U+C13C,U+C140,U+C149,U+C14B,U+C154,U+C158,U+C18C-C18D,U+C190,U+C218-C219,U+C21C,U+C220,U+C228,U+C22B,U+C27C,U+C288,U+C2A4,U+C2AC,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C2EC,U+C2F1,U+C2F6,U+C4F0,U+C4F8,U+C544-C545,U+C548,U+C54A,U+C54C,U+C558-C559,U+C560-C561,U+C571,U+C57C-C57D,U+C591,U+C5B4-C5B5,U+C5B8,U+C5BB,U+C5C5-C5C8,U+C5D0,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C601,U+C608,U+C624,U+C628,U+C62C,U+C62E,U+C635,U+C640,U+C644,U+C65C,U+C678,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C0,U+C6C3,U+C6CC,U+C6D0,U+C6D4,U+C6E0,U+C6F9,U+C704,U+C720-C721,U+C724,U+C728,U+C735,U+C73C,U+C740,U+C744,U+C74C,U+C751,U+C758,U+C774-C775,U+C778,U+C77C-C77D,U+C784-C785,U+C788,U+C790-C791,U+C798,U+C7A0-C7A1,U+C7A5,U+C7AC,U+C7C1,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C-C81D,U+C838,U+C84C,U+C870,U+C874,U+C881,U+C885,U+C88B-C88C,U+C8FC,U+C900,U+C904,U+C911,U+C988-C989,U+C990,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9D5,U+C9DC,U+C9E7,U+CABD,U+CC28-CC29,U+CC38,U+CC3D-CC3E,U+CC44-CC45,U+CC98-CC99,U+CC9C,U+CCAB,U+CCAD,U+CCB4,U+CCD0,U+CD08,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA9,U+CDB0,U+CDCC,U+CE20,U+CE58-CE59,U+CE5C,U+CE60,U+CE68,U+CE6D,U+CE74,U+CEE4,U+CEE8,U+CEEC,U+CEF4,U+CF00,U+CF1C,U+CF54,U+CF58,U+CF5C,U+D06C,U+D070,U+D074,U+D07C,U+D0A4,U+D0C0,U+D0D0,U+D0D5,U+D0DC-D0DD,U+D0ED,U+D130,U+D140,U+D14C-D14D,U+D150,U+D15C,U+D1A0,U+D1B5,U+D22C,U+D2B8-D2B9,U+D2BC,U+D2F0-D2F1,U+D300,U+D305,U+D30C,U+D310,U+D31D,U+D328,U+D37C,U+D398,U+D3B4,U+D3B8,U+D3BC,U+D3EC,U+D3F0,U+D3F4,U+D3FC,U+D45C,U+D478,U+D488,U+D504,U+D508,U+D50C,U+D53C,U+D540,U+D544,U+D54D,U+D551,U+D558-D559,U+D55C,U+D560,U+D568-D569,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D5CC,U+D5D8,U+D5E4,U+D5EC,U+D604,U+D611,U+D615,U+D638,U+D63C,U+D648,U+D654-D655,U+D658,U+D65C,U+D669,U+D68C-D68D,U+D69F,U+D6A8,U+D6C4,U+D720,U+D734,U+D750,U+D788,U+D799;
+}
+
+@font-face {
+	font-family: Pretendard;
+	src: url("../font/folio_700.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+20-7E,U+A0,U+A9,U+B7,U+2014,U+2018-2019,U+203B,U+2161,U+2192-2193,U+2197,U+21BB,U+25B6-25B7,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC12,U+AC15,U+AC19,U+AC1C-AC1D,U+AC24,U+AC31,U+AC70,U+AC74,U+AC77-AC78,U+AC80,U+AC8C,U+ACA8-ACAA,U+ACAC,U+ACB0,U+ACB8-ACB9,U+ACBC-ACBD,U+ACC4,U+ACE0,U+ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD00,U+AD50,U+AD6C-AD6D,U+AD7F,U+AD8C,U+ADC0,U+ADDC,U+ADF8,U+ADFC,U+AE00,U+AE08,U+AE30,U+AE38,U+AE40-AE41,U+AE45,U+AE4A,U+AE4C,U+AE68,U+AED8,U+AF34,U+AFBC,U+AFC8,U+AFD4,U+B00C,U+B014,U+B01D,U+B044,U+B04C,U+B05D,U+B08C,U+B098,U+B09C,U+B0A0,U+B0A8,U+B0B4,U+B108,U+B10C,U+B110,U+B118,U+B124,U+B137,U+B144,U+B17C,U+B192,U+B204,U+B208,U+B20C,U+B234,U+B274,U+B290,U+B294,U+B298,U+B2A5-B2A6,U+B2C8,U+B2DD,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F4,U+B2F7,U+B2F9,U+B300,U+B354,U+B358,U+B370,U+B3C4-B3C5,U+B3CC,U+B3D9,U+B3FC,U+B418,U+B41C,U+B420,U+B428-B429,U+B450,U+B4A4,U+B4C8,U+B4DC-B4DD,U+B4E0,U+B4E4,U+B4EC,U+B4F1,U+B514,U+B529,U+B530,U+B54C,U+B5A0,U+B5A4,U+B5BB-B5BC,U+B610,U+B77C-B77D,U+B780,U+B78C,U+B790,U+B798-B799,U+B79C,U+B7A9,U+B7AB,U+B7B5,U+B7C9,U+B7EC,U+B7F0,U+B7FD,U+B807-B808,U+B80C,U+B824-B825,U+B828,U+B82C,U+B835,U+B838,U+B840,U+B85C-B85D,U+B860,U+B864,U+B8CC,U+B8F0,U+B958,U+B960,U+B974,U+B978,U+B97C,U+B984,U+B9AC,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9BF,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9DD-B9DE,U+B9E1,U+B9E5,U+B9E8,U+BA38,U+BA3C,U+BA40,U+BA48,U+BA54,U+BA58,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BAB0,U+BABB,U+BB34,U+BB36,U+BB38,U+BB3C,U+BBF8,U+BBFC,U+BC00,U+BC0D,U+BC0F,U+BC14,U+BC16,U+BC18,U+BC1B-BC1C,U+BC29,U+BC30-BC31,U+BC45,U+BC84,U+BC88,U+BC94-BC95,U+BCA0,U+BCA4,U+BCC0,U+BCC4,U+BCD1,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD05,U+BD80,U+BD84,U+BD88,U+BD99,U+BDF0,U+BE0C,U+BE14,U+BE44,U+BE4C,U+BE60,U+C0AC-C0AD,U+C0B0,U+C0B4,U+C0C1,U+C0C8-C0C9,U+C0D8,U+C0DD,U+C11C-C11D,U+C120,U+C124,U+C131,U+C138,U+C13C,U+C140,U+C149,U+C14B,U+C154,U+C158,U+C18C-C18D,U+C190,U+C218-C219,U+C21C,U+C220,U+C228,U+C22B,U+C27C,U+C288,U+C2A4,U+C2AC,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C2EC,U+C2F1,U+C2F6,U+C4F0,U+C4F8,U+C544-C545,U+C548,U+C54A,U+C54C,U+C558-C559,U+C560-C561,U+C571,U+C57C-C57D,U+C591,U+C5B4-C5B5,U+C5B8,U+C5BB,U+C5C5-C5C8,U+C5D0,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C601,U+C608,U+C624,U+C628,U+C62C,U+C62E,U+C635,U+C640,U+C644,U+C65C,U+C678,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C0,U+C6C3,U+C6CC,U+C6D0,U+C6D4,U+C6E0,U+C6F9,U+C704,U+C720-C721,U+C724,U+C728,U+C735,U+C73C,U+C740,U+C744,U+C74C,U+C751,U+C758,U+C774-C775,U+C778,U+C77C-C77D,U+C784-C785,U+C788,U+C790-C791,U+C798,U+C7A0-C7A1,U+C7A5,U+C7AC,U+C7C1,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C-C81D,U+C838,U+C84C,U+C870,U+C874,U+C881,U+C885,U+C88B-C88C,U+C8FC,U+C900,U+C904,U+C911,U+C988-C989,U+C990,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9D5,U+C9DC,U+C9E7,U+CABD,U+CC28-CC29,U+CC38,U+CC3D-CC3E,U+CC44-CC45,U+CC98-CC99,U+CC9C,U+CCAB,U+CCAD,U+CCB4,U+CCD0,U+CD08,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA9,U+CDB0,U+CDCC,U+CE20,U+CE58-CE59,U+CE5C,U+CE60,U+CE68,U+CE6D,U+CE74,U+CEE4,U+CEE8,U+CEEC,U+CEF4,U+CF00,U+CF1C,U+CF54,U+CF58,U+CF5C,U+D06C,U+D070,U+D074,U+D07C,U+D0A4,U+D0C0,U+D0D0,U+D0D5,U+D0DC-D0DD,U+D0ED,U+D130,U+D140,U+D14C-D14D,U+D150,U+D15C,U+D1A0,U+D1B5,U+D22C,U+D2B8-D2B9,U+D2BC,U+D2F0-D2F1,U+D300,U+D305,U+D30C,U+D310,U+D31D,U+D328,U+D37C,U+D398,U+D3B4,U+D3B8,U+D3BC,U+D3EC,U+D3F0,U+D3F4,U+D3FC,U+D45C,U+D478,U+D488,U+D504,U+D508,U+D50C,U+D53C,U+D540,U+D544,U+D54D,U+D551,U+D558-D559,U+D55C,U+D560,U+D568-D569,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D5CC,U+D5D8,U+D5E4,U+D5EC,U+D604,U+D611,U+D615,U+D638,U+D63C,U+D648,U+D654-D655,U+D658,U+D65C,U+D669,U+D68C-D68D,U+D69F,U+D6A8,U+D6C4,U+D720,U+D734,U+D750,U+D788,U+D799;
+}
+/* portfolio subset end */
+
+/* ---------------------------------------------------------------------------------
+	포인트폰트
+--------------------------------------------------------------------------------- */
+/* Outfit */
+@font-face {
+	font-family: Outfit;
+	src: url("../font/OutfitVariable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+/* #################################################################################
+	디자인토큰
+################################################################################# */
+/* ---------------------------------------------------------------------------------
+	프리미티브
+--------------------------------------------------------------------------------- */
+:root {
+	/* 무채색 · #f9f9f9 ~ #101010 · 숫자가 클수록 어두움 */
+	--neutral-0: #fff;
+	--neutral-1000: #000;
+	--neutral-50-rgb: 249 249 249;
+	--neutral-950-rgb: 16 16 16;
+	--neutral-50: rgb(var(--neutral-50-rgb));
+	--neutral-100: #eee;
+	--neutral-150: #ddd;
+	--neutral-200: #ccc;
+	--neutral-250: #bbb;
+	--neutral-260: #b8b8b8;
+	--neutral-300: #aaa;
+	--neutral-400: #888;
+	--neutral-435: #7c7c7c;
+	--neutral-450: #777;
+	--neutral-500: #666;
+	--neutral-550: #555;
+	--neutral-600: #444;
+	--neutral-650: #383838;
+	--neutral-700: #333;
+	--neutral-800: #222;
+	--neutral-850: #1c1c1c;
+	--neutral-950: rgb(var(--neutral-950-rgb));
+
+	/* 포인트 원색 */
+	--accent-yellow: #fcf012;
+	--accent-lime: #d1f52b;
+	--accent-green: #c3ff45;
+	--accent-magenta: #ff00ff;
+	--accent-violet: #a620fb;
+	--accent-cyan: #00ffff;
+	--accent-pink: #e23998;
+
+	/* 글꼴과 크기 */
+	--font-base: 'Pretendard';
+	--font-base-fallback: 'malgun gothic', 'sans-serif', 'dotum';
+	--font-point: 'Outfit';
+	--font-size-14: 14px;
+	--font-size-15: 15px;
+	--font-size-16: 16px;
+	--font-size-17: 17px;
+	--font-size-18: 18px;
+	--weight-regular: 400;
+	--weight-medium: 500;
+	--weight-semibold: 600;
+	--weight-bold: 700;
+
+	/* 간격과 모서리 */
+	--space-8: 8px;
+	--space-12: 12px;
+	--space-20: 20px;
+	--radius-8: 8px;
+	--radius-12: 12px;
+	--radius-16: 16px;
+
+	/* 모션 */
+	--ease-out-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------------------
+	시맨틱
+--------------------------------------------------------------------------------- */
+:root {
+	/* 배경 */
+	--color-scrim-rgb: var(--neutral-950-rgb);
+	--color-overlay-rgb: var(--neutral-50-rgb);
+	--color-demo-canvas: var(--neutral-0);
+	--color-bg-page: var(--neutral-950);
+	--color-bg-surface: var(--neutral-850);
+	--color-bg-raised: var(--neutral-800);
+	--color-bg-control: var(--neutral-700);
+	--color-bg-inverse: var(--neutral-50);
+
+	/* 텍스트 */
+	--color-text-primary: var(--neutral-50);
+	--color-text-strong: var(--neutral-100);
+	--color-text-secondary: var(--neutral-200);
+	--color-text-muted: var(--neutral-250);
+	--color-text-description: var(--neutral-260);
+	--color-text-caption: var(--neutral-300);
+	--color-text-subtle: var(--neutral-400);
+	--color-text-inverse: var(--neutral-950);
+
+	/* 경계와 컨트롤 */
+	--color-border-subtle: var(--neutral-650);
+	--color-border-default: var(--neutral-600);
+	--color-border-strong: var(--neutral-550);
+	--color-border-emphasis: var(--neutral-450);
+	--color-line-diagram: var(--neutral-500);
+	--color-control-track: var(--neutral-450);
+	--color-control-icon: var(--neutral-50);
+	--color-border-hover: var(--neutral-100);
+	--color-diagram-node: var(--neutral-150);
+	--color-diagram-line-muted: var(--neutral-300);
+	--color-text-meta: var(--neutral-435);
+	--color-marker: var(--neutral-400);
+
+	/* 상호작용과 강조 */
+	--color-focus: var(--accent-lime);
+	--color-selection: var(--accent-lime);
+	--color-active: var(--accent-green);
+	--color-highlight: var(--accent-yellow);
+	--color-brand: var(--accent-lime);
+	--color-works: var(--accent-magenta);
+	--color-labs: var(--accent-violet);
+	--color-creative: var(--accent-cyan);
+	--color-gradient-start: var(--accent-yellow);
+	--color-gradient-mid: var(--accent-pink);
+	--color-gradient-end: var(--accent-violet);
+
+	/* 타이포그래피 */
+	--base-font-family: var(--font-point), var(--font-base), var(--font-base-fallback);
+	--base-font-size: var(--font-size-16);
+	--base-font-weight: var(--weight-regular);
+	--base-letter-spacing: -0.02em;
+	--type-caption-size: var(--font-size-14);
+	--type-label-size: var(--font-size-15);
+	--type-body-size: var(--font-size-16);
+	--type-body-medium-size: var(--font-size-17);
+	--type-body-small-size: var(--font-size-15);
+	--type-title-small-size: var(--font-size-17);
+	--type-title-size: var(--font-size-18);
+	--type-label-large-size: var(--font-size-17);
+	--type-body-large-size: var(--font-size-18);
+
+	/* 콘텐츠 간격과 모서리 */
+	--gap-caption: var(--space-8);
+	--gap-text: var(--space-12);
+	--gap-list: var(--space-20);
+	--radius-small: var(--radius-8);
+	--radius-card: var(--radius-12);
+	--radius-panel: var(--radius-16);
+	--motion-ease-reveal: var(--ease-out-emphasized);
+
+	/* 레이아웃 - 컨트롤 좌표 (JS에서 설정하는 모션 변수와 구분) */
+	--layout-max-width: 1920px;
+	--gutter: clamp(32px, 3.65vw, 80px);
+	--control-stroke: 2px;
+	--header-top: 38px;
+	--menu-size: 30px;
+	--menu-right: max(var(--gutter), calc((100% - var(--layout-max-width)) / 2 + var(--gutter)));
+	--menu-center-y: calc(var(--header-top) + 20px);
+
+	/* 스크롤바 - 네이티브 예비 표현 */
+	--scrollbar-thumb-color: #484848;
+	--scrollbar-thumb-hover-color: #606060;
+}
+
+/* ---------------------------------------------------------------------------------
+	시멘틱 - 반응형
+--------------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+	:root {
+		--gutter: clamp(24px, 5.6vw, 32px);
+		--header-top: clamp(32px, 2vw + 23px, 38px);
+	}
+}
+
+/* #################################################################################
+	공통스타일
+################################################################################# */
+/* 기본 */
+html {
+	background: var(--color-bg-page);
+	font-family: var(--base-font-family);
+	color: var(--color-text-primary);
+	font-size: var(--base-font-size);
+	font-weight: var(--base-font-weight);
+	letter-spacing: var(--base-letter-spacing);
+}
+
+/* 키보드 포커스 */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 8px;
+}
+
+/* 피드백 */
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* 선택 영역 */
+::-moz-selection {
+	background: var(--color-selection);
+	color: var(--color-text-inverse);
+}
+
+::selection {
+	background: var(--color-selection);
+	color: var(--color-text-inverse);
+}
+
+/* 모션 감소 */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*:before,
+	*:after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+/* 스크롤바 - 네이티브 숨김과 오버레이 연결 */
+* {
+	scrollbar-color: var(--scrollbar-thumb-color) var(--color-bg-page);
+}
+
+*::-webkit-scrollbar-track, *::-webkit-scrollbar-corner {
+	background: var(--color-bg-page);
+}
+
+*::-webkit-scrollbar-thumb {
+	background: var(--scrollbar-thumb-color);
+	border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+	background: var(--scrollbar-thumb-hover-color);
+}
+
+/* 네이티브 레일을 숨기고 공간을 해제한다. 오버레이 레일은 ui_common에서 별도 표시한다. */
+*, html {
+	scrollbar-width: none !important;
+	scrollbar-gutter: auto !important;
+}
+
+*::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+/* #################################################################################
+	헬퍼
+################################################################################# */
+.en {
+	font-family: var(--base-font-family) !important;
+	font-synthesis: none !important;
+}
+
+br.br_res {
+	display: inline !important;
+}
+
+@media (max-width: 767px) {
+	br.br_res {
+		display: none !important;
+	}
+}
+
+.white{
+	color: var(--color-text-primary) !important;
+}
+
+.yellow {
+	color: var(--color-highlight) !important;
+}
+
+.lime {
+	color: var(--color-brand) !important;
+}
+
+.pink {
+	color: var(--color-works) !important;
+}
+
+.purple {
+	color: var(--color-labs) !important;
+}
+
+.blue {
+	color: var(--color-creative) !important;
+}
+
+

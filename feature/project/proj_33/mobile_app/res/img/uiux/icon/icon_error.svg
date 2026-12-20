@@ -1,0 +1,29 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1379_13242)">
+<circle cx="40" cy="40" r="40" fill="url(#paint0_radial_1379_13242)"/>
+<circle cx="40" cy="40" r="38.75" stroke="white" stroke-opacity="0.15" stroke-width="2.5"/>
+<g filter="url(#filter0_d_1379_13242)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M40 21C37.7909 21 36 22.7909 36 25V42C36 44.2091 37.7909 46 40 46C42.2091 46 44 44.2091 44 42V25C44 22.7909 42.2091 21 40 21ZM40 51C37.7909 51 36 52.7909 36 55C36 57.2091 37.7909 59 40 59C42.2091 59 44 57.2091 44 55C44 52.7909 42.2091 51 40 51Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_1379_13242" x="26" y="15" width="28" height="58" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1379_13242"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1379_13242" result="shape"/>
+</filter>
+<radialGradient id="paint0_radial_1379_13242" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30.5 31.5) rotate(48.3665) scale(54.1872)">
+<stop stop-color="#FF7780"/>
+<stop offset="0.797061" stop-color="#F4505B"/>
+<stop offset="1" stop-color="#FF5F69"/>
+</radialGradient>
+<clipPath id="clip0_1379_13242">
+<rect width="80" height="80" fill="white"/>
+</clipPath>
+</defs>
+</svg>

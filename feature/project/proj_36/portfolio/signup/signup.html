@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="format-detection" content="telephone=no" />
+
+		<title>[BNK]모바일 헌금 플랫폼 구축</title>
+
+		<!-- Publishing CSS -->
+		<link rel="stylesheet" href="../../mobile_app/resource/css/mgp/ui_plugin.css" />
+		<link rel="stylesheet" href="../../mobile_app/resource/css/mgp/ui_style.css" />
+
+		<!-- Publishing JS -->
+		<script src="../../mobile_app/resource/js/mgp/uiux/jquery-3.4.1.min.js"></script>
+		<script src="../../mobile_app/resource/js/mgp/uiux/jquery-ui-1.10.3.min.js"></script>
+		<script src="../../mobile_app/resource/js/mgp/uiux/ui_plugin.js"></script>
+		<script src="../../mobile_app/resource/js/mgp/uiux/ui_common.js"></script>
+	</head>
+	<body>
+		<!-- layout -->
+		<div class="layout">
+			<!-- header -->
+			<div class="header">
+				<div class="header-wrap">
+					<div class="left-area">
+						<button type="button" class="se-btn btn-back" title="뒤로가기"></button>
+						<h1 class="header-titl">회원가입</h1>
+					</div>
+					<div class="right-area">
+						<button type="button" class="se-btn btn-page-close" title="회원가입 프로세스 종료. 로그인화면으로 이동"></button>
+					</div>
+				</div>
+			</div>
+			<!-- //header -->
+
+			<!-- container -->
+			<div class="container">
+				<!-- 여기부터 컨텐츠 -->
+
+				<div class="content-frame page-process">
+					<div class="contents-area">
+						<div class="process-area">
+							<div class="left-area">
+								<p class="process-title">본인인증</p>
+							</div>
+							<div class="right-area">
+								<div class="se-step-line" role="img" aria-label="총 3개 단계중 1번째">
+									<div class="linebar"><div class="active-bar" style="width: 33.333%"></div></div>
+									<!-- 현재스탭/총스탭*100 = ##% inline으로 기재 -->
+									<div class="step-pagi">
+										<span class="now">1</span>
+										/
+										<span class="total">3</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="section">
+							<div class="titl-area">
+								<h2 class="page-titl-big">휴대폰 본인인증</h2>
+								<div class="page-titl-desc">본인인증 확인 및 가입을 위해 휴대폰 인증이필요해요.</div>
+							</div>
+							<div class="signup-formlist-area">
+								<div class="signup-formlist">
+									<ul>
+										<li class="active open mvmt unlock-h" data-signup-step="step01">
+											<div class="sp-formset-full ty-act">
+												<span class="textfield-titl">이름</span>
+												<div class="sp-formgrid">
+													<div class="se-textfield">
+														<input type="text" placeholder="이름을 입력해주세요." title="이름을 입력하세요." value="" />
+														<div class="back">
+															<button type="button" class="se-btn textfield-clear" title="문구삭제"></button>
+														</div>
+													</div>
+												</div>
+											</div>
+											<p class="p-msg error" style="display: none">에러메세지</p>
+										</li>
+										<li class=" " data-signup-step="step02">
+											<div class="sp-formset-full ty-act formset-idcard3">
+												<span class="textfield-titl">주민등록번호</span>
+												<div class="sp-formgrid">
+													<div class="se-textfield">
+														<input type="text" inputmode="numeric" placeholder="" title="주민등록번호 앞 6자리 입력완료시 보안키패드팝업 열림" value="" />
+														<div class="back">
+															<button type="button" class="se-btn textfield-clear" title="문구삭제"></button>
+														</div>
+													</div>
+													<i>-</i>
+													<div class="se-textfield">
+														<input type="password" title="주민등록번호 뒤 7자리" readonly="" maxlength="7" />
+														<button type="button" class="se-btn btn-faketrigger" title="주민등록번호 뒤 7자리 클릭시 보안키패드팝업 열림"></button>
+													</div>
+												</div>
+											</div>
+											<p class="p-msg error" style="display: none">입력한 정보를 확인해주세요.</p>
+										</li>
+										<li class=" " data-signup-step="step03">
+											<div class="sp-formset-full ty-act formset-agency">
+												<span class="textfield-titl">휴대폰번호</span>
+												<div class="sp-formgrid">
+													<div class="se-select ty-tiny">
+														<button type="button" class="se-btn btn-select" title="통신사 선택"></button>
+														<div class="option-area">
+															<div class="option-wrap ty-default">
+																<button type="button" class="se-btn btn-option selected">SKT</button>
+																<button type="button" class="se-btn btn-option">KT</button>
+																<button type="button" class="se-btn btn-option">LG U+</button>
+																<button type="button" class="se-btn btn-option">알뜰 SKT</button>
+																<button type="button" class="se-btn btn-option">알뜰 KT</button>
+																<button type="button" class="se-btn btn-option">알뜰 LG U+</button>
+															</div>
+														</div>
+													</div>
+													<div class="se-textfield">
+														<input type="text" inputmode="numeric" placeholder="" title="휴대폰번호" value="" />
+														<div class="back">
+															<button type="button" class="se-btn textfield-clear" title="문구삭제"></button>
+														</div>
+													</div>
+												</div>
+											</div>
+											<p class="p-msg error" style="display: none">에러메세지</p>
+										</li>
+										<li class=" " data-signup-step="step04">
+											<div class="sp-formset-full ty-act">
+												<span class="textfield-titl">인증번호</span>
+												<div class="sp-formgrid">
+													<div class="se-textfield">
+														<input type="text" inputmode="numeric" placeholder="" title="인증번호" value="" />
+														<div class="back">
+															<button type="button" class="se-btn textfield-clear" title="문구삭제"></button>
+															<span class="time" style="display: none">02:30</span>
+														</div>
+													</div>
+													<div class="etc">
+														<button type="button" class="se-btn btn-cont ty-line sz-s">재전송</button>
+													</div>
+												</div>
+											</div>
+											<p class="p-msg error" style="display: none">인증번호를 다시 확인해주세요.</p>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="contents-bottom-area fixed">
+						<div class="btn-wrap">
+							<button type="button" id="btnTestid03" class="se-btn btn-main ty-primary" style="display: none" disabled>인증번호 요청</button>
+							<button type="button" id="btnTestid04" class="se-btn btn-main ty-primary" style="display: none" disabled>인증번호 확인</button>
+							<button type="button" id="btnTestid05" class="se-btn btn-main ty-primary" style="display: none">다음</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- //여기부터 컨텐츠 -->
+			</div>
+			<!-- //container -->
+		</div>
+		<!-- //layout -->
+
+		<script>
+			// 인터렉션예시(to.개발자. 하기사항 참고하여 개발상황에 맞게 적용해주시면 됩니다.)
+
+			// [step01]이름입력
+			$(document).on('keyup keydown', '[data-signup-step="step01"] .se-textfield input', function (e) {
+				if (e.key === 'Enter' || e.keyCode === 13) {
+					if ($('[data-signup-step="step01"] .se-textfield input').val().length > 1) {
+						// 본인인증인터렉션
+						ui_signupList.stepOpen('step02');
+
+						// 오토포커스
+						$('[data-signup-step="step02"] .se-textfield input').focus();
+					}
+				}
+
+				// 에러메세지
+				if ($('[data-signup-step="step01"] .se-textfield input').val().length < 2) {
+					$('[data-signup-step="step01"] .se-textfield').closest('.sp-formset-full').addClass('has-error');
+					$('[data-signup-step="step01"] .p-msg.error').show();
+				} else {
+					$('[data-signup-step="step01"] .se-textfield').closest('.sp-formset-full').removeClass('has-error');
+					$('[data-signup-step="step01"] .p-msg.error').hide();
+				}
+			});
+
+			// [step02]주민등록번호 입력
+			$(document).on('input', '[data-signup-step="step02"] .se-textfield:first-child input', function () {
+				if ($(this).val().length == 6) {
+					// 주민등록번호 앞 6자 입력완료시 보안키패드열림
+					// $('[data-signup-step="step02"]').find('.btn-faketrigger').trigger('click');
+
+					// 보안키패드입력됐다 가정하고!
+					setTimeout(function () {
+						$('[data-signup-step="step02"]').find('.se-textfield').last().find('input').val('000000');
+					}, 500);
+
+					setTimeout(function () {
+						// 본인인증인터렉션
+						ui_signupList.stepOpen('step03');
+
+						// 통신사선택
+						$('[data-signup-step="step03"] .se-select.ty-tiny .btn-select').trigger('click');
+
+						// 인증번호입력버튼 노출
+						$('#btnTestid03').show();
+					}, 1000);
+				}
+
+				// 에러메세지
+				if ($(this).val().length < 6) {
+					$('[data-signup-step="step02"] .se-textfield').closest('.sp-formset-full').addClass('has-error');
+					$('[data-signup-step="step02"] .p-msg.error').show();
+				} else {
+					$('[data-signup-step="step02"] .se-textfield').closest('.sp-formset-full').removeClass('has-error');
+					$('[data-signup-step="step02"] .p-msg.error').hide();
+				}
+			});
+
+			// [step02-1]보안키패드입력창 노출
+			$(document).on('click', '[data-signup-step="step02"] .btn-faketrigger', function () {
+				prompt('보안키패드노출');
+			});
+
+			// [step03]통신사선택
+			$(document).on('click', '#uiCustomSelect .se-btn.btn-option', function () {
+				// 통신산선택 후 전화번호입력필드 오토포커스
+				$('[data-signup-step="step03"] .se-textfield input').focus();
+			});
+
+			// [step03-1]전화번호입력
+			$(document).on('input', '[data-signup-step="step03"] .se-textfield input', function () {
+				// 인증번호요청버튼 활성화
+				if ($(this).val().length >= 11) {
+					$('#btnTestid03').prop('disabled', false);
+				} else {
+					$('#btnTestid03').prop('disabled', true);
+				}
+
+				// 에러메세지
+				if ($(this).val().length < 11) {
+					$('[data-signup-step="step03"] .se-textfield').closest('.sp-formset-full').addClass('has-error');
+					$('[data-signup-step="step03"] .p-msg.error').show();
+				} else {
+					$('[data-signup-step="step03"] .se-textfield').closest('.sp-formset-full').removeClass('has-error');
+					$('[data-signup-step="step03"] .p-msg.error').hide();
+				}
+			});
+
+			// [step04]인증번호요청
+			$(document).on('click', '#btnTestid03', function (e) {
+				ui_signupList.stepOpen('step04'); // 본인인증인터렉션
+
+				// 오토포커스
+				$('[data-signup-step="step04"] .se-textfield input').focus();
+
+				// 타이머 노출
+				$('[data-signup-step="step04"] .time').show();
+
+				// 다음버튼 노출
+				$('#btnTestid03').hide();
+				$('#btnTestid04').show();
+				$('#btnTestid05').hide();
+			});
+
+			// [step04-1]인증번호요청
+			$(document).on('input', '[data-signup-step="step04"] .se-textfield input', function () {
+				// 인증번호확인
+				if ($(this).val().length > 0) {
+					$('#btnTestid04').prop('disabled', false);
+				} else {
+					$('#btnTestid04').prop('disabled', true);
+				}
+
+				// 에러메세지
+				if ($(this).val().length < 2) {
+					$('[data-signup-step="step04"] .se-textfield').closest('.sp-formset-full').addClass('has-error');
+					$('[data-signup-step="step04"] .p-msg.error').show();
+				} else {
+					$('[data-signup-step="step04"] .se-textfield').closest('.sp-formset-full').removeClass('has-error');
+					$('[data-signup-step="step04"] .p-msg.error').hide();
+				}
+			});
+
+			// [step04-2]인증번호확인
+			$(document).on('click', '#btnTestid04', function (e) {
+				$('#btnTestid04').hide();
+				$('#btnTestid05').show();
+			});
+
+			// 완료
+			$(document).on('click', '#btnTestid05', function (e) {
+				alert('휴대폰 본인인증 완료');
+			});
+		</script>
+	</body>
+</html>
