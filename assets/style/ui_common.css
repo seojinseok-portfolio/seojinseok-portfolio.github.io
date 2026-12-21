@@ -962,32 +962,20 @@ html.paused .project_link .project_caption .project_type {
 	letter-spacing: -0.037em;
 	word-break: keep-all;
 	text-wrap: balance;
+	color: var(--color-text-subtle);
 }
-@supports (-webkit-text-stroke: 1px currentColor) {
+@media (prefers-reduced-motion: no-preference) {
 	.about_attitude_summary h4 {
-		color: transparent;
-		-webkit-text-stroke: 0.74px var(--color-text-strong);
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.about_attitude_summary h4 {
-			transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
-		}
-	}
-	.is_expanded .about_attitude_summary h4, details:not(.has_motion)[open] .about_attitude_summary h4, .about_attitude_summary:focus-visible h4 {
-		color: var(--color-text-primary);
-		-webkit-text-stroke-color: transparent;
-	}
-	@media (hover: hover) {
-		.about_attitude_summary:hover h4 {
-			color: var(--color-text-primary);
-			-webkit-text-stroke-color: transparent;
-		}
+		transition: color 0.3s ease;
 	}
 }
-@media (max-width: 760px) {
-	.about_attitude_summary h4 {
-		-webkit-text-stroke-width: 0.62px;
+@media (hover: hover) {
+	.about_attitude_summary:hover h4 {
+		color: var(--color-text-secondary);
 	}
+}
+.is_expanded .about_attitude_summary h4, details:not(.has_motion)[open] .about_attitude_summary h4, .about_attitude_summary:focus-visible h4 {
+	color: var(--color-text-primary);
 }
 
 .about_attitude_icon {
