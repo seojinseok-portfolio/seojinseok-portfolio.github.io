@@ -11,6 +11,7 @@
 		<!-- Publishing CSS -->
 		<link rel="stylesheet" href="../../mobile_app/resource/css/mgp/ui_plugin.css" />
 		<link rel="stylesheet" href="../../mobile_app/resource/css/mgp/ui_style.css" />
+		<link rel="stylesheet" href="../demo.css" />
 
 		<!-- Publishing JS -->
 		<script src="../../mobile_app/resource/js/mgp/uiux/jquery-3.4.1.min.js"></script>
@@ -84,7 +85,7 @@
 												<span class="textfield-titl">주민등록번호</span>
 												<div class="sp-formgrid">
 													<div class="se-textfield">
-														<input type="text" inputmode="numeric" placeholder="" title="주민등록번호 앞 6자리 입력완료시 보안키패드팝업 열림" value="" />
+														<input type="text" inputmode="numeric" maxlength="6" placeholder="" title="주민등록번호 앞 6자리 입력완료시 보안키패드팝업 열림" value="" />
 														<div class="back">
 															<button type="button" class="se-btn textfield-clear" title="문구삭제"></button>
 														</div>
@@ -191,7 +192,9 @@
 
 			// [step02]주민등록번호 입력
 			$(document).on('input', '[data-signup-step="step02"] .se-textfield:first-child input', function () {
+				stInput.value(this);
 				if ($(this).val().length == 6) {
+					this.blur();
 					// 주민등록번호 앞 6자 입력완료시 보안키패드열림
 					// $('[data-signup-step="step02"]').find('.btn-faketrigger').trigger('click');
 

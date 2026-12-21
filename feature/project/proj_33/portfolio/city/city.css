@@ -52,3 +52,6 @@
 	border: solid white; border-width: 0 1px 1px 0; transform: translate(-50%, -70%) rotate(45deg);
 }
 .se-btn.btn-my15city.active::after { transform: translate(-50%, -30%) rotate(225deg); }
+
+html, body, .layer-container { overscroll-behavior: none; }
+.ms-slider, .layer-panning .layer-header, .btn-layer-panning { touch-action: none; }

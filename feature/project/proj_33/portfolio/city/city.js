@@ -143,14 +143,42 @@
 	// 트랙 탭은 기본 즉시 이동 대신 시간 버튼과 같은 보간을 사용한다.
 	const track = document.querySelector('.ms-slider');
 	function tapRuler(event) {
-		if (event.target.closest('.noUi-touch-area') || event.button > 0 || event.touches?.length > 1) return;
+		if (event.target.closest('.noUi-touch-area') || event.button > 0) return;
 		event.preventDefault();
 		event.stopPropagation();
-		const x = (event.touches?.[0] || event).clientX;
+		const x = event.clientX;
 		const rect = ruler.getBoundingClientRect();
 		settle(Math.round((x - rect.left) / rect.width * minutes.length + .55));
 	}
-	for (const type of ['mousedown', 'touchstart', 'MSPointerDown']) {
+	// Touch drags can start anywhere along the track, even during a snap.
+	let drag;
+	function rulerTouch(event) {
+		if (!drag && event.type !== 'touchstart') return;
+		event.stopPropagation();
+		if (event.cancelable) event.preventDefault();
+		if (event.type === 'touchstart' && !drag) {
+			const touch = event.changedTouches[0];
+			cancelAnimationFrame(animation);
+			drag = { id: touch.identifier, x: touch.clientX, value: current };
+			return;
+		}
+		const touch = [...event.changedTouches].find(point => point.identifier === drag.id);
+		if (!touch) return;
+		const rect = ruler.getBoundingClientRect();
+		const delta = touch.clientX - drag.x;
+		const value = (touch.clientX - rect.left) / rect.width * minutes.length + .5;
+		if (event.type === 'touchmove') {
+			if (Math.abs(delta) > 3) drag.moved = true;
+			if (drag.moved) slider.set(value, false);
+			return;
+		}
+		settle(Math.round(event.type === 'touchcancel' ? drag.value : drag.moved ? current : value));
+		drag = null;
+	}
+	for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+		track.addEventListener(type, rulerTouch, {capture: true, passive: false});
+	}
+	for (const type of ['mousedown', 'MSPointerDown']) {
 		track.addEventListener(type, tapRuler, {capture: true, passive: false});
 	}
 	slider.off('update');

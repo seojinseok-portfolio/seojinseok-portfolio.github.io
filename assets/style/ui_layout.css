@@ -703,11 +703,15 @@ html.lenis body {
 	scroll-behavior: auto !important;
 }
 .lenis.lenis-smooth [data-lenis-prevent] {
-	overscroll-behavior: contain;
+	overscroll-behavior: none;
 }
 .lenis.lenis-stopped {
 	overflow: clip;
 }
 .lenis.lenis-smooth iframe {
 	pointer-events: none;
+}
+
+html, body, dialog {
+	overscroll-behavior: none;
 }

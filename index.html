@@ -26,14 +26,12 @@
 		<meta name="twitter:image:alt" content="seo.jinseok" />
 		<!-- public-urls:end -->
 
-		<link rel="preload" as="image" href="assets/img/logo_name_mvmt.svg" fetchpriority="high" />
-
 		<!-- 스타일 -->
 		<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 		<link rel="stylesheet" href="assets/style/style.css" />
 
 		<!-- 첫 화면 보호: DOM 생성 전에 실행 -->
-		<script src="assets/js/ui_bootstrap.js"></script>
+		<script src="assets/js/ui_bootstrap.js" data-logo="assets/img/logo_name_mvmt.svg"></script>
 
 		<!-- 외부 라이브러리 → 공통 UI (defer 실행 순서 유지) -->
 		<script src="assets/lib/lenis/lenis.min.js" defer></script>
@@ -44,7 +42,6 @@
 	<body>
 		<!-- 스플래시 -->
 		<div class="intro_splash" id="intro-splash" role="status" aria-label="seo.jinseok 포트폴리오 준비 중">
-			<img class="intro_logo" src="assets/img/logo_name_mvmt.svg" alt="seo.jinseok" width="673" height="140" />
 		</div>
 		<!-- //스플래시 -->
 
@@ -106,7 +103,7 @@
 						</a>
 						<div class="hero_credit">
 							<button id="sound-control" type="button" aria-label="SOUND OFF · 배경음 켜기">SOUND OFF</button>
-							<button id="motion-control" aria-label="PAUSE · 메인 영상 일시 정지">PAUSE Ⅱ</button>
+							<button id="motion-control" aria-label="PAUSE Ⅱ · 메인 영상 일시 정지">PAUSE Ⅱ</button>
 							<button id="replay-control" type="button" aria-label="REPLAY · 메인 영상 다시 재생">
 								REPLAY
 								<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -136,8 +133,8 @@
 							<div class="projects_stage">
 								<div class="project_list">
 									<article class="project_item">
-										<button class="project_link" data-project="0" data-cursor="view" aria-label="부산은행 모바일 헌금 플랫폼 구축 프로젝트 보기">
-											<span class="project_media">
+										<button class="project_link" data-project="0" data-cursor="view" aria-haspopup="dialog">
+											<span class="project_media" aria-hidden="true">
 												<img src="assets/project/proj_36/proj_36_poster.png" alt="부산은행 모바일 헌금 플랫폼 구축 작업 이미지" loading="lazy" width="1600" height="1000" />
 												<video class="project_preview" width="1920" height="1080" muted loop playsinline preload="none" poster="assets/project/proj_36/proj_36_poster.png" data-src="assets/project/proj_36/proj_36_video.mp4?v=2612190318" aria-hidden="true"></video>
 											</span>
@@ -148,8 +145,8 @@
 										</button>
 									</article>
 									<article class="project_item">
-										<button class="project_link" data-project="1" data-cursor="view" aria-label="SBI저축은행 신용대출 채널 통합 및 미성년자 비대면 서비스 구축 프로젝트 보기">
-											<span class="project_media">
+										<button class="project_link" data-project="1" data-cursor="view" aria-haspopup="dialog">
+											<span class="project_media" aria-hidden="true">
 												<img src="assets/project/proj_35/proj_35_poster.png?v=2612210558b" alt="SBI저축은행 신용대출 채널 통합 및 미성년자 비대면 서비스 구축 작업 이미지" loading="lazy" width="1280" height="720" />
 												<video class="project_preview" width="1280" height="720" muted loop playsinline preload="none" poster="assets/project/proj_35/proj_35_poster.png?v=2612210558b" data-src="assets/project/proj_35/proj_35_video.mp4?v=2612210209" aria-hidden="true"></video>
 											</span>
@@ -160,8 +157,8 @@
 										</button>
 									</article>
 									<article class="project_item project_city">
-										<button class="project_link" data-project="2" data-cursor="view" aria-label="부산은행 동백전 통합시민플랫폼 구축 프로젝트 보기">
-											<span class="project_media">
+										<button class="project_link" data-project="2" data-cursor="view" aria-haspopup="dialog">
+											<span class="project_media" aria-hidden="true">
 												<img src="assets/project/proj_33/proj_33_poster.png?v=2612202147" alt="부산은행 동백전 통합시민플랫폼 구축 작업 이미지" loading="lazy" width="1600" height="1000" />
 												<video class="project_preview" width="1920" height="1080" muted loop playsinline preload="none" poster="assets/project/proj_33/proj_33_poster.png?v=2612202147" data-src="assets/project/proj_33/proj_33_video.mp4?v=2612180422" aria-hidden="true"></video>
 											</span>
@@ -1270,7 +1267,7 @@
 										<text x="600" y="181" text-anchor="middle" style="--delay: 2.2s">변경분 확인</text>
 										<text x="1005" y="135" text-anchor="end" style="--delay: 4.5s">운영 인계</text>
 									</svg>
-									<svg class="branch_mobile" preserveAspectRatio="none" viewBox="0 0 84 320">
+									<svg class="branch_mobile" preserveAspectRatio="xMidYMid meet" viewBox="0 0 84 320">
 										<path d="M10 12V265" pathLength="1" class="branch_line" style="--delay: 0s; --time: 3.55s" />
 										<path d="M10 52C10 84 71 65 71 104V211C71 249 10 231 10 265" pathLength="1" class="branch_line build" style="--delay: 0.55s; --time: 3.6s" />
 										<path d="M10 265V308" pathLength="1" class="branch_line" style="--delay: 4.15s; --time: 0.65s" />
@@ -1704,21 +1701,17 @@
 
 		<!-- 팝업-프로젝트 -->
 		<dialog id="detail-dialog" aria-label="프로젝트 상세">
+			<div id="detail-content" tabindex="-1" autofocus></div>
 			<button class="detail_close" aria-label="상세 닫기" data-cursor="close">
 				<i aria-hidden="true"></i>
 				<i aria-hidden="true"></i>
 			</button>
-			<div id="detail-content"></div>
 		</dialog>
 		<!-- //팝업-프로젝트 -->
 
 		<!-- 팝업-프로젝트수행이력 -->
 		<dialog id="project-history-dialog" aria-labelledby="project-history-title">
-			<button class="project_history_close" type="button" aria-label="프로젝트 수행 이력 닫기" data-cursor="close">
-				<i aria-hidden="true"></i>
-				<i aria-hidden="true"></i>
-			</button>
-			<div class="project_history_panel">
+			<div class="project_history_panel" tabindex="-1" autofocus>
 				<header class="project_history_header">
 					<div>
 						<p>PROJECT HISTORY</p>
@@ -1727,6 +1720,10 @@
 				</header>
 				<iframe class="project_history_viewer" title="서진석 웹퍼블리싱 프로젝트 수행 이력 PDF" data-src="assets/doc/resume/project_history.pdf#view=FitH" data-lenis-prevent></iframe>
 			</div>
+			<button class="project_history_close" type="button" aria-label="프로젝트 수행 이력 닫기" data-cursor="close">
+				<i aria-hidden="true"></i>
+				<i aria-hidden="true"></i>
+			</button>
 		</dialog>
 		<!-- //팝업-프로젝트수행이력 -->
 

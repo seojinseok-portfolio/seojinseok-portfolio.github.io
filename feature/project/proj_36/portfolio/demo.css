@@ -1,0 +1,4 @@
+html, body { overscroll-behavior: none; }
+@media (pointer: coarse) {
+	input[type="text"], input[type="password"] { font-size: 16px; }
+}

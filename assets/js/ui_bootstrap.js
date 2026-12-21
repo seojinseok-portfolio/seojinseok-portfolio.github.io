@@ -14,6 +14,14 @@
 (() => {
 	'use strict';
 	history.scrollRestoration = 'manual';
+	// Start one high-priority request before the deferred UI scripts run.
+	const source = document.currentScript.dataset.logo;
+	window.introImage = {
+		source,
+		ready: location.protocol === 'file:' || matchMedia('(prefers-reduced-motion: reduce)').matches
+			? Promise.resolve(null)
+			: fetch(source, { priority: 'high' }).then(response => response.ok ? response.blob() : null).catch(() => null),
+	};
 	document.documentElement.classList.add('intro_pending');
 	window.introWatchdog = setTimeout(() => {
 		if (window.finishPortfolioIntro) window.finishPortfolioIntro();

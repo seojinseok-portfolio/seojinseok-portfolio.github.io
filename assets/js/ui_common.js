@@ -236,7 +236,7 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 		function scan() {
 			const targets = new Set([root, ...document.querySelectorAll('dialog')]);
 			document.querySelectorAll('body *').forEach((el) => {
-				if (el.closest('.overlay_scrollbar')) return;
+				if (el.closest('.overlay_scrollbar, .tab_track')) return;
 				const style = getComputedStyle(el);
 				if (/auto|scroll/.test(style.overflowY + ' ' + style.overflowX)) targets.add(el);
 			});
@@ -400,7 +400,12 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 	const root = document.documentElement;
 	const splash = document.getElementById('intro-splash');
 	if (!splash || !root.classList.contains('intro_pending')) return;
-	const logo = splash.querySelector('.intro_logo');
+	const logo = new Image(673, 140);
+	logo.className = 'intro_logo';
+	logo.alt = 'seo.jinseok';
+	const { source, ready } = window.introImage;
+	delete window.introImage;
+	let logoURL;
 
 	const wipeStartMs = Math.max(0, Number(INTRO_TIMING.wipeStartMs) || 0);
 	const wipeDurationMs = Math.max(0, Number(INTRO_TIMING.wipeDurationMs) || 0);
@@ -432,6 +437,7 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 		});
 		root.classList.remove('intro_pending');
 		splash.remove();
+		if (logoURL) URL.revokeObjectURL(logoURL);
 		window.dispatchEvent(new Event('portfolio:intro-complete'));
 	}
 	window.finishPortfolioIntro = finish;
@@ -470,13 +476,15 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 		splash.classList.add('is_ready');
 		logoTimer = setTimeout(leave, wipeStartMs);
 	}
-	if (logo.complete) {
-		if (logo.naturalWidth) startLogo();
-		else leave();
-	} else {
-		logo.addEventListener('load', startLogo, { once: true });
-		logo.addEventListener('error', leave, { once: true });
-	}
+	// A new image URL gives cached SVG animations a fresh timeline on reload.
+	logo.addEventListener('load', startLogo, { once: true });
+	logo.addEventListener('error', leave, { once: true });
+	splash.append(logo);
+	ready.then(blob => {
+		if (complete) return;
+		if (blob) logoURL = URL.createObjectURL(blob);
+		logo.src = logoURL || source;
+	});
 })();
 
 /* #################################################################################
@@ -934,7 +942,6 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 				media = state.media;
 			const slot = content.querySelector('.project_detail_media');
 			dialog.classList.add('project_popup', 'is_morphing');
-			// showModal focuses the close button; the media has already been marked as shared.
 			if (!dialog.open) dialog.showModal();
 			dialog.scrollTop = 0;
 			const target = slot.getBoundingClientRect();
@@ -1216,7 +1223,8 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 			if (replayControl) motionControl.disabled = ended;
 			const inlineReplay = ended && !replayControl;
 			motionControl.textContent = inlineReplay ? 'REPLAY ↻' : !finished && isPaused() ? 'PLAY ▷' : 'PAUSE Ⅱ';
-			motionControl.setAttribute('aria-label', finished ? 'PAUSE · 메인 영상 재생 종료' : inlineReplay ? 'REPLAY · 메인 영상 다시 재생' : isPaused() ? 'PLAY · 메인 영상 재생' : 'PAUSE · 메인 영상 일시 정지');
+			const action = finished ? '재생 종료' : inlineReplay ? '다시 재생' : isPaused() ? '재생' : '일시 정지';
+			motionControl.setAttribute('aria-label', motionControl.textContent + ' · 메인 영상 ' + action);
 			soundControl.textContent = video.muted ? 'SOUND OFF' : 'SOUND ON';
 			soundControl.setAttribute('aria-label', video.muted ? 'SOUND OFF · 배경음 켜기' : 'SOUND ON · 배경음 끄기');
 		}
@@ -2099,6 +2107,47 @@ window.PortfolioTabs = (() => {
 		});
 	}, { root: dialog, rootMargin: '200px 0px' });
 	const demoTransitions = new Map();
+	const externalViewer = matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');
+	function syncViewerMode() {
+		const external = externalViewer.matches;
+		const history = $('#all-projects');
+		history.setAttribute('aria-label', '프로젝트 수행 이력 보기 · PDF' + (external ? ' (새 창)' : ''));
+		if (external) {
+			history.removeAttribute('aria-haspopup');
+			history.removeAttribute('aria-controls');
+		} else {
+			history.setAttribute('aria-haspopup', 'dialog');
+			history.setAttribute('aria-controls', 'project-history-dialog');
+		}
+		detailContent.querySelectorAll('[data-mode="demo"]').forEach(button => {
+			const item = button.closest('.detail_ui_case');
+			const demo = item.querySelector('.detail_ui_demo');
+			if (!external) {
+				button.removeAttribute('aria-label');
+				button.setAttribute('aria-controls', demo.id);
+				button.setAttribute('aria-pressed', String(!demo.hidden));
+				return;
+			}
+			button.setAttribute('aria-label', '직접 해보기 (새 창)');
+			button.removeAttribute('aria-controls');
+			button.removeAttribute('aria-pressed');
+			demoTransitions.get(button.parentElement)?.abort();
+			if (!demo.hidden) {
+				demo.hidden = true;
+				demo.querySelector('iframe').removeAttribute('src');
+				const video = item.querySelector('.detail_ui_video');
+				video.inert = false;
+				video.style.visibility = '';
+				item.querySelector('.detail_ui_hint').hidden = true;
+				button.parentElement.classList.remove('is_live');
+				item.querySelector('[data-mode="video"]').setAttribute('aria-pressed', 'true');
+				const coach = item.querySelector('.city_coach');
+				if (coach) coach.hidden = true;
+			}
+		});
+	}
+	externalViewer.addEventListener('change', syncViewerMode);
+	syncViewerMode();
 	function fadeCityCoach(coach, show) {
 		const frame = coach.previousElementSibling;
 		const opacity = coach.hidden ? 0 : getComputedStyle(coach).opacity;
@@ -2123,7 +2172,6 @@ window.PortfolioTabs = (() => {
 			fadeCityCoach(coach, show);
 			if (show) {
 				coach.focus({preventScroll: true});
-				alignDemoFrame(device.querySelector('.detail_ui_stage'));
 			}
 			return;
 		}
@@ -2135,6 +2183,13 @@ window.PortfolioTabs = (() => {
 		const demo = item.querySelector('.detail_ui_demo');
 		const videoPanel = item.querySelector('.detail_ui_video');
 		const frame = demo.querySelector('iframe');
+		if (externalViewer.matches) {
+			if (button.dataset.mode === 'demo') {
+				videoPanel.querySelector('video').pause();
+				window.open(frame.dataset.demoSrc, '_blank', 'noopener');
+			}
+			return;
+		}
 		const opening = demo.hidden;
 		const stage = item.querySelector('.detail_ui_stage');
 		const controller = new AbortController();
@@ -2183,7 +2238,6 @@ window.PortfolioTabs = (() => {
 				}
 				frame.inert = false;
 			}
-			alignDemoFrame(stage);
 			if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 				const hint = item.querySelector('.detail_ui_hint');
 				hint.hidden = false;
@@ -2237,17 +2291,9 @@ window.PortfolioTabs = (() => {
 			setMode(live);
 			toggle.removeAttribute('aria-busy');
 			demoTransitions.delete(toggle);
+			if (externalViewer.matches) syncViewerMode();
 		}
 	});
-	function alignDemoFrame(stage) {
-		if (!matchMedia('(max-width: 767px)').matches) return;
-		const section = stage.closest('.detail_case');
-		const nav = stage.closest('.detail_work_sections').querySelector('.work_nav');
-		const tabs = section?.querySelector(':scope > .tab_strip[data-tabs="panels"]');
-		const extra = tabs && getComputedStyle(tabs).position === 'sticky' ? tabs.offsetHeight : 0;
-		const offset = stage.getBoundingClientRect().top - dialog.getBoundingClientRect().top - nav.offsetHeight - extra - 16;
-		if (Math.abs(offset) > 1) dialog.scrollBy({top: offset, behavior: motionPreference.matches ? 'instant' : 'smooth'});
-	}
 	let demoWheel;
 	function forwardDemoWheel(event) {
 		if (!popupLenis || !event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -2270,6 +2316,7 @@ window.PortfolioTabs = (() => {
 		dialog.dispatchEvent(new WheelEvent('wheel', { deltaX, deltaY, deltaMode, cancelable: true }));
 	}
 	function prepareDetailDemos() {
+		syncViewerMode();
 		demoWheel = new AbortController();
 		const { signal } = demoWheel;
 		detailContent.querySelectorAll('.detail_ui_demo').forEach((demo) => {
@@ -2426,6 +2473,7 @@ window.PortfolioTabs = (() => {
 			if (!dialog.open) dialog.showModal();
 			syncPopupScroll();
 		}
+		detailContent.focus({ preventScroll: true });
 		dialog.scrollTop = 0;
 		detailContent.querySelectorAll('.delivery_preview video').forEach(video => deliveryObserver.observe(video));
 		releaseAccordion = window.PortfolioAccordion.mount(detailContent);
@@ -2474,7 +2522,7 @@ window.PortfolioTabs = (() => {
 		const fromCard = !dialog.open && trigger?.matches('.project_link');
 		const sharedState = fromCard ? projectPopup.prepare(trigger) : null;
 		const poster = sharedState?.image || mediaSlot.querySelector('img');
-		if (poster?.src) mediaSlot.style.setProperty('--detail-poster', 'url("' + poster.src + '")');
+		if (poster?.src) mediaSlot.style.setProperty('--detail-poster', 'url("' + new URL(poster.src, document.baseURI).href + '")');
 		if (sharedState) mediaSlot.replaceChildren();
 		showDialog(content, trigger || returnFocus, sharedState);
 		if (!sharedState) dialog.classList.add('project_popup', 'is_expanded');
@@ -2490,12 +2538,17 @@ window.PortfolioTabs = (() => {
 		historyClosing = false,
 		historyTrigger = null;
 	function openProjectHistory(trigger) {
+		if (externalViewer.matches) {
+			window.open(historyViewer.dataset.src.split('#')[0], '_blank', 'noopener');
+			return;
+		}
 		if (historyDialog.open) return;
 		historyTrigger = trigger;
 		historyClosing = false;
 		document.body.classList.add('locked', 'project_history_open');
 		lenis?.stop();
 		historyDialog.showModal();
+		historyPanel.focus({ preventScroll: true });
 		if (!historyViewer.hasAttribute('src')) historyViewer.src = historyViewer.dataset.src;
 		if (!motionPreference.matches) {
 			historyAnimation = historyPanel.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], {
@@ -2591,21 +2644,6 @@ window.PortfolioTabs = (() => {
 	/* ---------------------------------------------------------------------------------
 		커스텀 커서
 	--------------------------------------------------------------------------------- */
-	const firstAttitude = $('.about_attitude_summary');
-	if (firstAttitude && matchMedia('(hover: none)').matches && !paused) {
-		const hint = new IntersectionObserver(([entry]) => {
-			if (entry.intersectionRatio < 0.6) return;
-			hint.disconnect();
-			if (paused || firstAttitude.parentElement.open) return;
-			firstAttitude.classList.add('is_hint');
-			const clear = () => firstAttitude.classList.remove('is_hint');
-			firstAttitude.addEventListener('animationend', clear, { once: true });
-			firstAttitude.addEventListener('animationcancel', clear, { once: true });
-			firstAttitude.addEventListener('click', clear, { once: true });
-		}, { threshold: 0.6 });
-		hint.observe(firstAttitude);
-	}
-
 	const cursor = $('#cursor'),
 		ring = $('.cursor_ring'),
 		dot = $('.cursor_dot'),
