@@ -398,7 +398,7 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 	window.portfolioIntroTiming = INTRO_TIMING;
 
 	const root = document.documentElement;
-	const splash = document.getElementById('intro-splash');
+	const splash = document.getElementById('splash');
 	if (!splash || !root.classList.contains('intro_pending')) return;
 	const logo = new Image(673, 140);
 	logo.className = 'intro_logo';
@@ -506,7 +506,6 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 		const settings = {
 			reveal: { distance: 45, opacityDuration: 0.9, moveDuration: 1.1, ease: 'power3.out', visibleRatio: 0.13 },
 			posterTravel: 0.14,
-			backgroundTravel: 0.5,
 			footerTravel: 140,
 			headerBoundary: 130,
 		};
@@ -585,35 +584,6 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 			});
 		}
 
-		function createBackground() {
-			gsap.fromTo(
-				'.ambient',
-				{ y: 0 },
-				{
-					y: () => Math.max(0, story.offsetHeight - innerHeight),
-					ease: 'none',
-					scrollTrigger: { trigger: story, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
-				},
-			);
-			gsap.fromTo(
-				'.ambient_surface',
-				{ '--ambient-entry-y': () => `${-innerHeight * settings.backgroundTravel}px` },
-				{
-					'--ambient-entry-y': '0px',
-					ease: 'none',
-					scrollTrigger: { trigger: story, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true },
-				},
-			);
-			gsap.fromTo(
-				'.ambient_surface',
-				{ '--ambient-exit-y': '0px' },
-				{
-					'--ambient-exit-y': () => `${innerHeight * settings.backgroundTravel}px`,
-					ease: 'none',
-					scrollTrigger: { trigger: story, start: 'bottom bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
-				},
-			);
-		}
 
 		function createFooter() {
 			gsap.fromTo(
@@ -672,7 +642,6 @@ if (aboutIntro && 'IntersectionObserver' in window) {
 					createReveals();
 					createLabReveals();
 					createProjectParallax();
-					createBackground();
 					createFooter();
 				});
 			}
@@ -1660,7 +1629,7 @@ window.PortfolioTabs = (() => {
 		}
 		if (event.key === 'Tab') {
 			const first = closeMenu,
-				last = navigation.querySelector('nav a:last-of-type');
+				last = [...navigation.querySelectorAll('nav a')].at(-1);
 			if (!navigation.contains(document.activeElement)) {
 				event.preventDefault();
 				first.focus();
@@ -1732,7 +1701,7 @@ window.PortfolioTabs = (() => {
 				target = document.querySelector(hash);
 			if (!target) return;
 			event.preventDefault();
-			if (link.matches('.footer_top nav a, .footer_bottom .up_link') && !paused && !motionPreference.matches && link.animate) {
+			if (link.matches('.footer_top nav a, .site_footer .up_link') && !paused && !motionPreference.matches && link.animate) {
 				return switchFooterSection(link, target, hash);
 			}
 			if (navigation.classList.contains('open')) {

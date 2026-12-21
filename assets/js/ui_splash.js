@@ -27,7 +27,7 @@
 		if (window.finishPortfolioIntro) window.finishPortfolioIntro();
 		else {
 			document.documentElement.classList.remove('intro_pending');
-			document.getElementById('intro-splash')?.remove();
+			document.getElementById('splash')?.remove();
 			window.dispatchEvent(new Event('portfolio:intro-complete'));
 		}
 	}, 8000);
