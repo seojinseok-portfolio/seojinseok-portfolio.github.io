@@ -2106,6 +2106,29 @@ window.PortfolioTabs = (() => {
 			demoLoader.unobserve(target);
 		});
 	}, { root: dialog, rootMargin: '200px 0px' });
+	// Reset the video layer before Safari suspends this tab. A focus event on return isn't guaranteed.
+	function prepareVideoForDemo(video) {
+		video.pause();
+		const player = video.closest('.detail_ui_phone');
+		if (!video.currentTime && !video.error && !player.classList.contains('has_started')) return;
+
+		// Keep the delegated controls and poster, but release the old playback surface.
+		const time = detailVideoFinished(video) ? 0 : video.currentTime;
+		const fresh = video.cloneNode(true);
+		fresh.muted = true;
+		fresh.preload = 'metadata';
+		delete fresh.dataset.initialFrameReady;
+		if (time > 0) {
+			fresh.addEventListener('loadedmetadata', () => {
+				if (time < fresh.duration && !fresh.closest('[hidden]')) fresh.currentTime = time;
+			}, { once: true });
+		}
+		video.replaceWith(fresh);
+		player.classList.remove('has_started');
+		resetVideoFeedback(player);
+		syncDetailVideo(fresh);
+	}
+
 	const demoTransitions = new Map();
 	const externalViewer = matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');
 	function syncViewerMode() {
@@ -2185,7 +2208,7 @@ window.PortfolioTabs = (() => {
 		const frame = demo.querySelector('iframe');
 		if (externalViewer.matches) {
 			if (button.dataset.mode === 'demo') {
-				videoPanel.querySelector('video').pause();
+				prepareVideoForDemo(videoPanel.querySelector('video'));
 				window.open(frame.dataset.demoSrc, '_blank', 'noopener');
 			}
 			return;
