@@ -2017,6 +2017,7 @@ window.PortfolioTabs = (() => {
 		const player = button.closest(detailPlayerSelector);
 		const video = player.querySelector('video');
 		if (video.paused || video.ended) {
+			window.PortfolioAnalytics?.projectClick('video_play');
 			if (detailVideoFinished(video)) video.currentTime = 0;
 			player.classList.add('has_started');
 			video.play().catch(error => {
@@ -2179,6 +2180,7 @@ window.PortfolioTabs = (() => {
 			if (button.dataset.mode === 'demo') {
 				prepareVideoForDemo(videoPanel.querySelector('video'));
 				window.open(frame.dataset.demoSrc, '_blank', 'noopener');
+				window.PortfolioAnalytics?.demoOpen(frame, 'new_tab');
 			}
 			return;
 		}
@@ -2264,6 +2266,7 @@ window.PortfolioTabs = (() => {
 				if (signal.aborted) return;
 			}
 			live = opening;
+			if (live) window.PortfolioAnalytics?.demoOpen(frame, 'iframe');
 			const coach = stage.querySelector('.city_coach');
 			if (live && coach && !coach.dataset.seen) {
 				coach.dataset.seen = 'true';
@@ -2517,6 +2520,7 @@ window.PortfolioTabs = (() => {
 		if (poster?.src) mediaSlot.style.setProperty('--detail-poster', 'url("' + new URL(poster.src, document.baseURI).href + '")');
 		if (sharedState) mediaSlot.replaceChildren();
 		showDialog(content, trigger || returnFocus, sharedState);
+		window.PortfolioAnalytics?.projectOpen(index);
 		if (!sharedState) dialog.classList.add('project_popup', 'is_expanded');
 	}
 	/* ---------------------------------------------------------------------------------
